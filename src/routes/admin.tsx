@@ -14,7 +14,7 @@ function AdminRouteInner() {
   }
 
   if (session.role !== 'root') {
-    return <Navigate to="/resources" />
+    return <Navigate to="/knowledge-base" />
   }
 
   return (

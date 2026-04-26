@@ -30,6 +30,8 @@
 - 组件文件与导出使用 `PascalCase`（如 `ThemeToggle.tsx`）。
 - 路由文件使用小写并与 URL 段一致（如 `about.tsx`）。
 - 样式优先使用 Tailwind 工具类，公共设计令牌放在 `src/styles.css`。
+- 图标库优先使用lucide-react
+- 全局状态管理优先使用zustand
 
 
 ## 测试规范

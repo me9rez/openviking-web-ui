@@ -1,5 +1,6 @@
 import { createFileRoute, Navigate } from '@tanstack/react-router'
-import { Card, Flex, Tag, Typography } from 'antd'
+import { Building2, ShieldCheck, Users } from 'lucide-react'
+import { Card, Typography } from 'antd'
 import AdminAuthPanel from '@/features/admin/AdminAuthPanel'
 import { useAdminRuntime } from '@/features/admin/admin-runtime'
 
@@ -11,51 +12,80 @@ function LoginPage() {
   const { session, setSession } = useAdminRuntime()
 
   if (session) {
-    return <Navigate to={session.role === 'root' ? '/admin/accounts' : '/resources'} />
+    return <Navigate to={session.role === 'root' ? '/admin/accounts' : '/knowledge-base'} />
   }
 
   return (
-    <main className="h-dvh w-full overflow-hidden px-4 py-4 md:px-8 md:py-8">
-      <div className="mx-auto flex h-full w-full max-w-6xl items-center">
-        <Card className="island-shell w-full border-0">
-          <div className="grid w-full grid-cols-1 items-start gap-6 lg:grid-cols-2">
-            <Flex vertical gap={24} className="w-full">
-              <Flex vertical gap={14}>
-                <Tag color="blue" className="w-fit px-3 py-1 text-xs font-semibold tracking-wide">
-                  OPENVIKING PLATFORM
-                </Tag>
-                <Typography.Title level={1} className="!mb-0 display-title !text-4xl !leading-tight">
-                  统一租户登录入口
-                </Typography.Title>
-                <Typography.Paragraph className="!mb-0 text-base text-[var(--sea-ink-soft)]">
-                  Root、Account Admin 与 User 使用同一入口登录，登录凭据将用于资源浏览与上传链路。
-                </Typography.Paragraph>
-              </Flex>
-
-              <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div className="feature-card rounded-xl border border-[var(--line)] p-4">
-                  <Typography.Text strong>Root 管理</Typography.Text>
-                  <Typography.Paragraph className="!mb-0 mt-1 text-sm text-[var(--sea-ink-soft)]">
-                    可访问 admin、system、resources 全部页面。
-                  </Typography.Paragraph>
-                </div>
-                <div className="feature-card rounded-xl border border-[var(--line)] p-4">
-                  <Typography.Text strong>租户用户</Typography.Text>
-                  <Typography.Paragraph className="!mb-0 mt-1 text-sm text-[var(--sea-ink-soft)]">
-                    使用 account_id、user_id、user_key 登录资源空间。
-                  </Typography.Paragraph>
-                </div>
-              </div>
-            </Flex>
-
-            <div className="w-full">
-              <Typography.Title level={4} className="!mb-4">
-                登录 OpenViking 控制台
-              </Typography.Title>
-              <AdminAuthPanel onSignedIn={setSession} embedded />
-            </div>
+    <main className="login-shell">
+      <div className="login-layout">
+        <section className="login-left-panel">
+          <div className="login-brand-row">
+            <div className="login-brand-badge">OV</div>
+            <span className="login-brand-name">Team Context Hub</span>
           </div>
-        </Card>
+
+          <div className="login-left-copy">
+            <span className="login-left-kicker">团队知识库与 AI 问答平台</span>
+            <Typography.Title level={1} className="login-left-title">
+              Team Context Hub
+            </Typography.Title>
+            <Typography.Paragraph className="login-left-desc">
+              上传文档、统一知识、智能问答、集成 OpenClaw
+            </Typography.Paragraph>
+          </div>
+
+          <div className="login-capability-list">
+            <article className="login-capability-item">
+              <div className="login-capability-icon">
+                <ShieldCheck size={22} />
+              </div>
+              <div>
+                <Typography.Title level={4} className="login-capability-title">
+                  文档上传与知识管理
+                </Typography.Title>
+                <Typography.Paragraph className="login-capability-desc">
+                  支持多格式文档上传、结构化存储与权限控制，构建团队统一知识库。
+                </Typography.Paragraph>
+              </div>
+            </article>
+
+            <article className="login-capability-item">
+              <div className="login-capability-icon">
+                <Users size={22} />
+              </div>
+              <div>
+                <Typography.Title level={4} className="login-capability-title">
+                  AI 问答与来源引用
+                </Typography.Title>
+                <Typography.Paragraph className="login-capability-desc">
+                  基于团队知识进行智能问答，精准引用来源，让回答更可靠。
+                </Typography.Paragraph>
+              </div>
+            </article>
+
+            <article className="login-capability-item">
+              <div className="login-capability-icon">
+                <Building2 size={22} />
+              </div>
+              <div>
+                <Typography.Title level={4} className="login-capability-title">
+                  OpenClaw 集成与模型配置
+                </Typography.Title>
+                <Typography.Paragraph className="login-capability-desc">
+                  无缝对接 OpenClaw，灵活配置模型与参数，满足多样化业务需求。
+                </Typography.Paragraph>
+              </div>
+            </article>
+          </div>
+
+          <p className="login-footnote">© 2024 Team Context Hub ｜ 基于 OpenViking 构建</p>
+        </section>
+
+        <section className="login-right-panel">
+          <Card className="login-auth-shell">
+            <AdminAuthPanel onSignedIn={setSession} embedded />
+          </Card>
+        </section>
       </div>
     </main>
   )

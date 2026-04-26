@@ -9,14 +9,21 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as UploadRouteImport } from './routes/upload'
 import { Route as SystemRouteImport } from './routes/system'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as KnowledgeBaseRouteImport } from './routes/knowledge-base'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminAccountsRouteImport } from './routes/admin.accounts'
 import { Route as AdminAccountsAccountIdUsersRouteImport } from './routes/admin.accounts.$accountId.users'
 
+const UploadRoute = UploadRouteImport.update({
+  id: '/upload',
+  path: '/upload',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SystemRoute = SystemRouteImport.update({
   id: '/system',
   path: '/system',
@@ -30,6 +37,11 @@ const ResourcesRoute = ResourcesRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KnowledgeBaseRoute = KnowledgeBaseRouteImport.update({
+  id: '/knowledge-base',
+  path: '/knowledge-base',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -57,18 +69,22 @@ const AdminAccountsAccountIdUsersRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
+  '/knowledge-base': typeof KnowledgeBaseRoute
   '/login': typeof LoginRoute
   '/resources': typeof ResourcesRoute
   '/system': typeof SystemRoute
+  '/upload': typeof UploadRoute
   '/admin/accounts': typeof AdminAccountsRouteWithChildren
   '/admin/accounts/$accountId/users': typeof AdminAccountsAccountIdUsersRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
+  '/knowledge-base': typeof KnowledgeBaseRoute
   '/login': typeof LoginRoute
   '/resources': typeof ResourcesRoute
   '/system': typeof SystemRoute
+  '/upload': typeof UploadRoute
   '/admin/accounts': typeof AdminAccountsRouteWithChildren
   '/admin/accounts/$accountId/users': typeof AdminAccountsAccountIdUsersRoute
 }
@@ -76,9 +92,11 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
+  '/knowledge-base': typeof KnowledgeBaseRoute
   '/login': typeof LoginRoute
   '/resources': typeof ResourcesRoute
   '/system': typeof SystemRoute
+  '/upload': typeof UploadRoute
   '/admin/accounts': typeof AdminAccountsRouteWithChildren
   '/admin/accounts/$accountId/users': typeof AdminAccountsAccountIdUsersRoute
 }
@@ -87,27 +105,33 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/admin'
+    | '/knowledge-base'
     | '/login'
     | '/resources'
     | '/system'
+    | '/upload'
     | '/admin/accounts'
     | '/admin/accounts/$accountId/users'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/admin'
+    | '/knowledge-base'
     | '/login'
     | '/resources'
     | '/system'
+    | '/upload'
     | '/admin/accounts'
     | '/admin/accounts/$accountId/users'
   id:
     | '__root__'
     | '/'
     | '/admin'
+    | '/knowledge-base'
     | '/login'
     | '/resources'
     | '/system'
+    | '/upload'
     | '/admin/accounts'
     | '/admin/accounts/$accountId/users'
   fileRoutesById: FileRoutesById
@@ -115,13 +139,22 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
+  KnowledgeBaseRoute: typeof KnowledgeBaseRoute
   LoginRoute: typeof LoginRoute
   ResourcesRoute: typeof ResourcesRoute
   SystemRoute: typeof SystemRoute
+  UploadRoute: typeof UploadRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/upload': {
+      id: '/upload'
+      path: '/upload'
+      fullPath: '/upload'
+      preLoaderRoute: typeof UploadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/system': {
       id: '/system'
       path: '/system'
@@ -141,6 +174,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/knowledge-base': {
+      id: '/knowledge-base'
+      path: '/knowledge-base'
+      fullPath: '/knowledge-base'
+      preLoaderRoute: typeof KnowledgeBaseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -199,9 +239,11 @@ const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
+  KnowledgeBaseRoute: KnowledgeBaseRoute,
   LoginRoute: LoginRoute,
   ResourcesRoute: ResourcesRoute,
   SystemRoute: SystemRoute,
+  UploadRoute: UploadRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
