@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Alert, Button, Card, Flex, Input, Space, Table, Tag, Tree, Typography, message } from 'antd'
+import { Button, Card, Flex, Input, Modal, Space, Table, Tag, Tree, Typography, message } from 'antd'
 import type { DataNode } from 'antd/es/tree'
 import { Navigate, useNavigate } from '@tanstack/react-router'
 import { useRequest } from 'ahooks'
-import { FolderPlus, Upload } from 'lucide-react'
+import { FolderPlus, RefreshCw, Upload } from 'lucide-react'
 import { useResourceAccess } from '@/features/resources/useResourceAccess'
 import { getErrorText, trpc } from '@/lib/trpcClient'
 
@@ -92,27 +92,44 @@ const inferFileType = (uri: string) => {
   return name.slice(idx + 1).toUpperCase()
 }
 
+const toChildDirectoryUri = (parentUri: string, folderName: string) => {
+  const normalizedParent = normalizeUri(parentUri)
+  const normalizedFolderName = folderName.trim().replace(/^\/+|\/+$/g, '')
+  if (normalizedParent === RESOURCE_ROOT) {
+    return `${RESOURCE_ROOT}${normalizedFolderName}/`
+  }
+  return `${normalizedParent}/${normalizedFolderName}/`
+}
+
+const validateFolderName = (folderName: string) => {
+  const normalized = folderName.trim().replace(/^\/+|\/+$/g, '')
+  if (!normalized) {
+    return '请输入文件夹名称'
+  }
+  if (normalized === '.' || normalized === '..' || normalized.includes('..')) {
+    return '文件夹名称不合法'
+  }
+  if (/[\\:*?"<>|]/.test(normalized)) {
+    return '文件夹名称包含非法字符'
+  }
+  return ''
+}
+
 export function KnowledgeBasePage() {
   const navigate = useNavigate()
-  const {
-    session,
-    isRootSession,
-    canAccessResources,
-    rootScope,
-    rootScopeDraft,
-    setRootScopeDraft,
-    applyRootScope,
-    clearRootScope,
-  } = useResourceAccess()
+  const { session, isRootSession, canAccessResources, selectedAccountId, selectedUserId } =
+    useResourceAccess()
   const [currentUri, setCurrentUri] = useState(RESOURCE_ROOT)
   const [treeData, setTreeData] = useState<ResourceTreeNode[]>([])
   const [expandedKeys, setExpandedKeys] = useState<string[]>([RESOURCE_ROOT])
   const [loadedKeys, setLoadedKeys] = useState<string[]>([])
   const [selectedTreeKeys, setSelectedTreeKeys] = useState<string[]>([])
   const [uriInput, setUriInput] = useState(RESOURCE_ROOT)
+  const [mkdirLoading, setMkdirLoading] = useState(false)
+  const canRequestResources = canAccessResources
 
   const listResources = async (uri: string) => {
-    if (!canAccessResources) {
+    if (!canRequestResources) {
       return []
     }
 
@@ -131,7 +148,7 @@ export function KnowledgeBasePage() {
   }
 
   const resourcesRequest = useRequest(async () => await listResources(currentUri), {
-    refreshDeps: [currentUri, canAccessResources, session],
+    refreshDeps: [currentUri, canRequestResources, selectedAccountId, selectedUserId, session],
     onSuccess: (data) => {
       applyChildren(currentUri, data ?? [])
     },
@@ -144,6 +161,18 @@ export function KnowledgeBasePage() {
     setUriInput(currentUri)
   }, [currentUri])
 
+  useEffect(() => {
+    if (!isRootSession) {
+      return
+    }
+
+    setCurrentUri(RESOURCE_ROOT)
+    setUriInput(RESOURCE_ROOT)
+    setSelectedTreeKeys([])
+    setLoadedKeys([])
+    setTreeData([])
+  }, [canRequestResources, isRootSession, selectedAccountId, selectedUserId])
+
   if (!session) {
     return <Navigate to="/login" />
   }
@@ -152,68 +181,6 @@ export function KnowledgeBasePage() {
 
   return (
     <main className="kb-page h-full w-full overflow-y-auto px-5 py-5">
-      {isRootSession ? (
-        <Card className="kb-scope-card mb-4" variant="outlined">
-          <Flex vertical gap={12}>
-            <Alert
-              type={canAccessResources ? 'success' : 'warning'}
-              showIcon
-              message={canAccessResources ? '已应用租户范围' : 'ROOT 访问前请先设置租户范围'}
-              description={
-                canAccessResources
-                  ? `当前范围：${rootScope?.accountId}/${rootScope?.userId}`
-                  : '访问资源接口需要 account_id 与 user_id'
-              }
-            />
-            <Space wrap>
-              <Input
-                value={rootScopeDraft.accountId}
-                onChange={(event) =>
-                  setRootScopeDraft((previous) => ({ ...previous, accountId: event.target.value }))
-                }
-                placeholder="account_id"
-                className="w-[220px]"
-              />
-              <Input
-                value={rootScopeDraft.userId}
-                onChange={(event) =>
-                  setRootScopeDraft((previous) => ({ ...previous, userId: event.target.value }))
-                }
-                placeholder="user_id"
-                className="w-[220px]"
-              />
-              <Button
-                type="primary"
-                onClick={async () => {
-                  const scope = applyRootScope()
-                  if (!scope) {
-                    message.error('请填写 account_id 和 user_id')
-                    return
-                  }
-
-                  setCurrentUri(RESOURCE_ROOT)
-                  setSelectedTreeKeys([])
-                  setLoadedKeys([])
-                  setTreeData([])
-                  await resourcesRequest.refreshAsync()
-                }}
-              >
-                应用范围
-              </Button>
-              <Button
-                onClick={() => {
-                  clearRootScope()
-                  setTreeData([])
-                  setLoadedKeys([])
-                  setSelectedTreeKeys([])
-                }}
-              >
-                清空范围
-              </Button>
-            </Space>
-          </Flex>
-        </Card>
-      ) : null}
 
       <Flex justify="space-between" align="start" className="mb-4 gap-3">
         <div>
@@ -225,7 +192,77 @@ export function KnowledgeBasePage() {
           </Typography.Paragraph>
         </div>
         <Space>
-          <Button icon={<FolderPlus size={16} />} onClick={() => message.info('后端暂未提供创建目录接口')}>
+          <Button
+            icon={<RefreshCw size={16} />}
+            loading={resourcesRequest.loading}
+            onClick={async () => {
+              if (!canRequestResources) {
+                message.error(
+                  isRootSession ? '请先在顶部选择目标 account/user' : '当前无权限访问资源',
+                )
+                return
+              }
+
+              setLoadedKeys((previous) =>
+                previous.filter((key) => normalizeUri(key) !== normalizeUri(currentUri)),
+              )
+              await resourcesRequest.refreshAsync()
+            }}
+          >
+            刷新列表
+          </Button>
+          <Button
+            icon={<FolderPlus size={16} />}
+            loading={mkdirLoading}
+            onClick={() => {
+              if (!canRequestResources) {
+                message.error(
+                  isRootSession ? '请先在顶部选择目标 account/user' : '当前无权限访问资源',
+                )
+                return
+              }
+
+              let nextFolderName = ''
+              Modal.confirm({
+                title: '新建文件夹',
+                content: (
+                  <Input
+                    autoFocus
+                    placeholder="请输入文件夹名称"
+                    onChange={(event) => {
+                      nextFolderName = event.target.value
+                    }}
+                  />
+                ),
+                okText: '创建',
+                cancelText: '取消',
+                onOk: async () => {
+                  const errorText = validateFolderName(nextFolderName)
+                  if (errorText) {
+                    message.error(errorText)
+                    throw new Error(errorText)
+                  }
+
+                  const targetUri = toChildDirectoryUri(currentUri, nextFolderName)
+                  setMkdirLoading(true)
+                  try {
+                    await trpc.resources.mkdir.mutate({ uri: targetUri })
+                    message.success('文件夹创建成功')
+                    setExpandedKeys((previous) => dedupeKeys([...previous, currentUri]))
+                    setLoadedKeys((previous) =>
+                      previous.filter((key) => normalizeUri(key) !== normalizeUri(currentUri)),
+                    )
+                    await resourcesRequest.refreshAsync()
+                  } catch (error) {
+                    message.error(getErrorText(error, '创建目录失败'))
+                    throw error
+                  } finally {
+                    setMkdirLoading(false)
+                  }
+                },
+              })
+            }}
+          >
             新建文件夹
           </Button>
           <Button
@@ -303,7 +340,13 @@ export function KnowledgeBasePage() {
               pageSizeOptions: [10, 20, 50],
               showTotal: (total) => `共 ${total} 条数据`,
             }}
-            locale={{ emptyText: canAccessResources ? '当前目录暂无文件' : '请先设置可访问范围' }}
+            locale={{
+              emptyText: canRequestResources
+                ? '当前目录暂无文件'
+                : isRootSession
+                  ? 'ROOT 请先在顶部选择目标 account/user'
+                  : '请先设置可访问范围',
+            }}
             columns={[
               {
                 title: '文件名',

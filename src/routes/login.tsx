@@ -12,7 +12,7 @@ function LoginPage() {
   const { session, setSession } = useAdminRuntime()
 
   if (session) {
-    return <Navigate to={session.role === 'root' ? '/admin/accounts' : '/knowledge-base'} />
+    return <Navigate to={session.role === 'root' ? '/admin' : '/knowledge-base'} />
   }
 
   return (

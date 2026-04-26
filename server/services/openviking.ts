@@ -388,6 +388,18 @@ export class OpenVikingGateway {
     })
   }
 
+  mkdirResource(input: { uri: string; description?: string }) {
+    this.ensureConfigured()
+    return this.requestEnvelope<{ uri: string }>({
+      url: '/api/v1/fs/mkdir',
+      method: 'POST',
+      data: {
+        uri: input.uri,
+        ...(typeof input.description === 'string' ? { description: input.description } : {}),
+      },
+    })
+  }
+
   readContent(level: 'abstract' | 'overview' | 'read', uri: string) {
     this.ensureConfigured()
     const endpoint =
@@ -425,6 +437,50 @@ export class OpenVikingGateway {
         uri,
         recursive,
       },
+    })
+  }
+
+  searchFind(input: {
+    query: string
+    target_uri?: string
+    limit?: number
+    node_limit?: number
+    score_threshold?: number
+    session_id?: string
+  }) {
+    this.ensureConfigured()
+    return this.requestEnvelope<{
+      memories: Array<Record<string, unknown>>
+      resources: Array<Record<string, unknown>>
+      skills: Array<Record<string, unknown>>
+      query_plan?: Record<string, unknown>
+      total: number
+    }>({
+      url: '/api/v1/search/find',
+      method: 'POST',
+      data: input,
+    })
+  }
+
+  searchSearch(input: {
+    query: string
+    target_uri?: string
+    limit?: number
+    node_limit?: number
+    score_threshold?: number
+    session_id?: string
+  }) {
+    this.ensureConfigured()
+    return this.requestEnvelope<{
+      memories: Array<Record<string, unknown>>
+      resources: Array<Record<string, unknown>>
+      skills: Array<Record<string, unknown>>
+      query_plan?: Record<string, unknown>
+      total: number
+    }>({
+      url: '/api/v1/search/search',
+      method: 'POST',
+      data: input,
     })
   }
 }

@@ -7,23 +7,25 @@ import {
 } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import 'antd/dist/reset.css'
 import { useAdminRuntime, AdminRuntimeProvider } from '@/features/admin/admin-runtime'
+import { useTenantUserStore } from '@/features/admin/tenantUserStore'
 import Footer from '../components/Footer'
-import { Button, Input, Tooltip, message } from 'antd'
+import { Button, Input, Select, Space, Tooltip, message } from 'antd'
 import {
-  Bell,
   BookOpen,
   CircleHelp,
   Cog,
   LayoutDashboard,
   MessageCircleQuestion,
+  RefreshCw,
   ShieldCheck,
   SlidersHorizontal,
   Search,
   Upload,
 } from 'lucide-react'
+import { setTrpcScopeOverride } from '@/lib/trpcClient'
 
 import '../styles.css'
 
@@ -58,19 +60,28 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 function RootShell({ children }: { children: React.ReactNode }) {
   const location = useLocation()
   const { session, clearSession } = useAdminRuntime()
+  const accounts = useTenantUserStore((state) => state.accounts)
+  const usersByAccount = useTenantUserStore((state) => state.usersByAccount)
+  const selectedAccountId = useTenantUserStore((state) => state.selectedAccountId)
+  const selectedUserId = useTenantUserStore((state) => state.selectedUserId)
+  const tenantLoading = useTenantUserStore((state) => state.loading)
+  const tenantError = useTenantUserStore((state) => state.error)
+  const hydrateTenantUsers = useTenantUserStore((state) => state.hydrate)
+  const selectTenantUser = useTenantUserStore((state) => state.selectTenantUser)
+  const clearTenantUsers = useTenantUserStore((state) => state.clear)
   const isLogin = location.pathname.startsWith('/login')
   const enabledItems = useMemo(
     () => [
+      { key: 'dashboard', label: '仪表盘', to: '/dashboard' as const, icon: LayoutDashboard },
       { key: 'knowledge-base', label: '知识库', to: '/knowledge-base' as const, icon: BookOpen },
       { key: 'upload', label: '上传', to: '/upload' as const, icon: Upload },
+      { key: 'chat', label: 'AI 问答', to: '/chat' as const, icon: MessageCircleQuestion },
+      { key: 'permissions', label: '权限管理', to: '/admin' as const, icon: ShieldCheck },
     ],
     [],
   )
   const disabledItems = useMemo(
     () => [
-      { key: 'dashboard', label: '仪表盘', icon: LayoutDashboard },
-      { key: 'qa', label: 'AI 问答', icon: MessageCircleQuestion },
-      { key: 'permissions', label: '权限管理', icon: ShieldCheck },
       { key: 'model', label: '模型配置', icon: SlidersHorizontal },
       { key: 'openclaw', label: 'OpenClaw 集成', icon: Cog },
     ],
@@ -78,8 +89,17 @@ function RootShell({ children }: { children: React.ReactNode }) {
   )
 
   const activeKey = useMemo(() => {
+    if (location.pathname.startsWith('/dashboard') || location.pathname.startsWith('/system')) {
+      return 'dashboard'
+    }
     if (location.pathname.startsWith('/upload')) {
       return 'upload'
+    }
+    if (location.pathname.startsWith('/admin')) {
+      return 'permissions'
+    }
+    if (location.pathname.startsWith('/chat')) {
+      return 'chat'
     }
     if (location.pathname.startsWith('/knowledge-base') || location.pathname.startsWith('/resources')) {
       return 'knowledge-base'
@@ -87,18 +107,59 @@ function RootShell({ children }: { children: React.ReactNode }) {
     return ''
   }, [location.pathname])
 
-  const pageTitle = useMemo(() => {
-    if (location.pathname.startsWith('/login')) {
-      return '登录'
+  const tenantUserOptions = useMemo(
+    () =>
+      accounts.flatMap((account) =>
+        (usersByAccount[account.account_id] ?? []).map((user) => ({
+          value: `${account.account_id}::${user.user_id}`,
+          label: `${account.account_id} / ${user.user_id}`,
+        })),
+      ),
+    [accounts, usersByAccount],
+  )
+
+  const selectedTenantValue =
+    selectedAccountId && selectedUserId ? `${selectedAccountId}::${selectedUserId}` : undefined
+  const showRootTenantSelector = Boolean(
+    session?.role === 'root' &&
+      (location.pathname.startsWith('/resources') ||
+        location.pathname.startsWith('/knowledge-base') ||
+        location.pathname.startsWith('/upload') ||
+        location.pathname.startsWith('/chat')),
+  )
+
+  useEffect(() => {
+    if (session?.role !== 'root') {
+      clearTenantUsers()
+      setTrpcScopeOverride(null)
+      return
     }
-    if (location.pathname.startsWith('/knowledge-base') || location.pathname.startsWith('/resources')) {
-      return '知识库'
+
+    void hydrateTenantUsers()
+  }, [clearTenantUsers, hydrateTenantUsers, session?.role])
+
+  useEffect(() => {
+    if (session?.role !== 'root') {
+      setTrpcScopeOverride(null)
+      return
     }
-    if (location.pathname.startsWith('/upload')) {
-      return '上传文档'
+
+    if (!selectedAccountId || !selectedUserId) {
+      setTrpcScopeOverride(null)
+      return
     }
-    return 'OpenViking 控制台'
-  }, [location.pathname])
+
+    setTrpcScopeOverride({
+      accountId: selectedAccountId,
+      userId: selectedUserId,
+    })
+  }, [selectedAccountId, selectedUserId, session?.role])
+
+  useEffect(() => {
+    return () => {
+      setTrpcScopeOverride(null)
+    }
+  }, [])
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -144,10 +205,12 @@ function RootShell({ children }: { children: React.ReactNode }) {
               </nav>
 
               {(location.pathname.startsWith('/admin') ||
+                location.pathname.startsWith('/dashboard') ||
                 location.pathname.startsWith('/system') ||
                 location.pathname.startsWith('/resources') ||
                 location.pathname.startsWith('/knowledge-base') ||
-                location.pathname.startsWith('/upload')) &&
+                location.pathname.startsWith('/upload') ||
+                location.pathname.startsWith('/chat')) &&
               session ? (
                 <div className="app-sider-bottom">
                   <div className="app-user-chip">用户会话已连接</div>
@@ -168,19 +231,48 @@ function RootShell({ children }: { children: React.ReactNode }) {
                   />
                 </div>
                 <div className="app-topbar-right">
-                  <Tooltip title="通知">
-                    <button type="button" className="app-topbar-icon-btn">
-                      <Bell size={18} />
-                    </button>
-                  </Tooltip>
+                  {showRootTenantSelector ? (
+                    <Space>
+                      <Select
+                        showSearch
+                        className="min-w-[260px]"
+                        placeholder="选择目标用户"
+                        value={selectedTenantValue}
+                        loading={tenantLoading}
+                        options={tenantUserOptions}
+                        onChange={(value) => {
+                          const [accountId, userId] = value.split('::')
+                          if (!accountId || !userId) {
+                            return
+                          }
+                          selectTenantUser(accountId, userId)
+                        }}
+                        notFoundContent={tenantLoading ? '加载中...' : '暂无可选用户'}
+                      />
+                      <Button
+                        icon={<RefreshCw size={14} />}
+                        loading={tenantLoading}
+                        onClick={() => {
+                          void hydrateTenantUsers()
+                        }}
+                      >
+                        刷新用户
+                      </Button>
+                    </Space>
+                  ) : null}
                   <Tooltip title="帮助">
                     <button type="button" className="app-topbar-icon-btn">
                       <CircleHelp size={18} />
                     </button>
                   </Tooltip>
-                  <h1 className="app-page-title">{pageTitle}</h1>
                 </div>
               </header>
+              {showRootTenantSelector && !selectedTenantValue ? (
+                <div className="px-5 pt-4 text-sm text-amber-700">ROOT 请先选择目标 account/user</div>
+              ) : null}
+              {showRootTenantSelector && tenantError ? (
+                <div className="px-5 pt-2 text-sm text-red-600">{tenantError}</div>
+              ) : null}
 
               <div className="app-content">{children}</div>
               <Footer />

@@ -28,6 +28,21 @@ export const resourcesRouter = router({
       }
     }),
 
+  mkdir: procedure
+    .input(
+      z.object({
+        uri: vikingUriSchema,
+        description: z.string().trim().min(1).optional(),
+      }),
+    )
+    .mutation(async ({ ctx, input }) => {
+      try {
+        return await ctx.openviking.mkdirResource(input)
+      } catch (error) {
+        toTrpcError(error)
+      }
+    }),
+
   read: procedure
     .input(
       z.object({

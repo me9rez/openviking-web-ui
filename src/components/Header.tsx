@@ -57,7 +57,7 @@ export default function Header() {
             Home
           </Link>
           <Link
-            to="/admin/accounts"
+            to="/admin"
             className="nav-link"
             activeProps={{ className: 'nav-link is-active' }}
           >

@@ -8,9 +8,14 @@ interface TrpcScopeOverride {
 }
 
 let trpcScopeOverride: TrpcScopeOverride | null = null
+let trpcApiKeyOverride: string | null = null
 
 export function setTrpcScopeOverride(next: TrpcScopeOverride | null) {
   trpcScopeOverride = next
+}
+
+export function setTrpcApiKeyOverride(next: string | null) {
+  trpcApiKeyOverride = next?.trim() ? next.trim() : null
 }
 
 export const trpc = createTRPCProxyClient<AppRouter>({
@@ -24,8 +29,9 @@ export const trpc = createTRPCProxyClient<AppRouter>({
         }
 
         const headers: Record<string, string> = {}
-        if (session.apiKey) {
-          headers['X-OpenViking-Api-Key'] = session.apiKey
+        const apiKey = trpcApiKeyOverride ?? session.apiKey
+        if (apiKey) {
+          headers['X-OpenViking-Api-Key'] = apiKey
         }
 
         const accountId =

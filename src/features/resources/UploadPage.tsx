@@ -1,6 +1,5 @@
-import { useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import {
-  Alert,
   Button,
   Card,
   Checkbox,
@@ -15,7 +14,7 @@ import {
 import type { UploadFile } from 'antd/es/upload/interface'
 import { Navigate } from '@tanstack/react-router'
 import { useRequest } from 'ahooks'
-import { FileUp, File, FileText, FileCode2, FileType2 } from 'lucide-react'
+import { FileUp, File, FileText, FileCode2, FileType2, RefreshCw } from 'lucide-react'
 import { useResourceAccess } from '@/features/resources/useResourceAccess'
 import { getErrorText, trpc } from '@/lib/trpcClient'
 
@@ -49,26 +48,19 @@ function fileToBase64(file: File) {
 }
 
 export function UploadPage() {
-  const {
-    session,
-    isRootSession,
-    canAccessResources,
-    rootScope,
-    rootScopeDraft,
-    setRootScopeDraft,
-    applyRootScope,
-    clearRootScope,
-  } = useResourceAccess()
+  const { session, isRootSession, canAccessResources, selectedAccountId, selectedUserId } =
+    useResourceAccess()
   const [fileList, setFileList] = useState<UploadFile[]>([])
   const [targetFolder, setTargetFolder] = useState(RESOURCE_ROOT)
   const [targetFolderInput, setTargetFolderInput] = useState(RESOURCE_ROOT)
   const [autoImport, setAutoImport] = useState(true)
   const [generateSummary, setGenerateSummary] = useState(false)
   const [statusMap, setStatusMap] = useState<Record<string, { state: UploadState; error?: string }>>({})
+  const canRequestResources = canAccessResources
 
   const directoryRequest = useRequest(
     async () => {
-      if (!canAccessResources) {
+      if (!canRequestResources) {
         return []
       }
 
@@ -79,7 +71,7 @@ export function UploadPage() {
       })
     },
     {
-      refreshDeps: [canAccessResources],
+      refreshDeps: [canRequestResources, selectedAccountId, selectedUserId],
       onError: (error) => message.error(getErrorText(error, '读取目录失败')),
       onSuccess: (items) => {
         if (!items?.some((item) => item.uri === targetFolder)) {
@@ -100,10 +92,19 @@ export function UploadPage() {
     return [...base, ...dynamic]
   }, [directoryRequest.data])
 
+  useEffect(() => {
+    if (!isRootSession) {
+      return
+    }
+
+    setFileList([])
+    setStatusMap({})
+  }, [canRequestResources, isRootSession, selectedAccountId, selectedUserId])
+
   const uploadRequest = useRequest(
     async () => {
-      if (!canAccessResources) {
-        throw new Error('请先设置可访问范围')
+      if (!canRequestResources) {
+        throw new Error(isRootSession ? '请先在顶部选择目标 account/user' : '当前无权限访问资源')
       }
 
       if (!fileList.length) {
@@ -168,62 +169,6 @@ export function UploadPage() {
 
   return (
     <main className="upload-page h-full w-full overflow-y-auto px-5 py-5">
-      {isRootSession ? (
-        <Card className="kb-scope-card mb-4" variant="outlined">
-          <Flex vertical gap={12}>
-            <Alert
-              type={canAccessResources ? 'success' : 'warning'}
-              showIcon
-              message={canAccessResources ? '已应用租户范围' : 'ROOT 访问前请先设置租户范围'}
-              description={
-                canAccessResources
-                  ? `当前范围：${rootScope?.accountId}/${rootScope?.userId}`
-                  : '访问资源接口需要 account_id 与 user_id'
-              }
-            />
-            <Space wrap>
-              <Input
-                value={rootScopeDraft.accountId}
-                onChange={(event) =>
-                  setRootScopeDraft((previous) => ({ ...previous, accountId: event.target.value }))
-                }
-                placeholder="account_id"
-                className="w-[220px]"
-              />
-              <Input
-                value={rootScopeDraft.userId}
-                onChange={(event) =>
-                  setRootScopeDraft((previous) => ({ ...previous, userId: event.target.value }))
-                }
-                placeholder="user_id"
-                className="w-[220px]"
-              />
-              <Button
-                type="primary"
-                onClick={async () => {
-                  const scope = applyRootScope()
-                  if (!scope) {
-                    message.error('请填写 account_id 和 user_id')
-                    return
-                  }
-                  await directoryRequest.refreshAsync()
-                }}
-              >
-                应用范围
-              </Button>
-              <Button
-                onClick={() => {
-                  clearRootScope()
-                  setFileList([])
-                  setStatusMap({})
-                }}
-              >
-                清空范围
-              </Button>
-            </Space>
-          </Flex>
-        </Card>
-      ) : null}
 
       <Typography.Title level={2} className="!mb-1">
         上传文档
@@ -240,7 +185,7 @@ export function UploadPage() {
             fileList={fileList}
             onChange={(info) => setFileList(info.fileList)}
             className="upload-dropzone"
-            disabled={!canAccessResources || uploadRequest.loading}
+            disabled={!canRequestResources || uploadRequest.loading}
           >
             <div className="upload-dropzone-icon">
               <FileUp size={36} />
@@ -308,6 +253,22 @@ export function UploadPage() {
               onBlur={() => setTargetFolder(targetFolderInput.trim() || RESOURCE_ROOT)}
               placeholder="viking://resources/path/"
             />
+            <Button
+              icon={<RefreshCw size={14} />}
+              className="mt-3"
+              loading={directoryRequest.loading}
+              onClick={async () => {
+                if (!canRequestResources) {
+                  message.error(
+                    isRootSession ? '请先在顶部选择目标 account/user' : '当前无权限访问资源',
+                  )
+                  return
+                }
+                await directoryRequest.refreshAsync()
+              }}
+            >
+              刷新目录
+            </Button>
 
             <Checkbox
               checked={autoImport}
@@ -355,7 +316,7 @@ export function UploadPage() {
             type="primary"
             loading={uploadRequest.loading}
             onClick={() => uploadRequest.run()}
-            disabled={!canAccessResources || !fileList.length}
+            disabled={!canRequestResources || !fileList.length}
           >
             上传并导入
           </Button>
