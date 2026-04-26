@@ -8,6 +8,13 @@ import tailwindcss from '@tailwindcss/vite'
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
+  server: {
+    proxy: {
+      '/trpc': {
+        target: 'http://127.0.0.1:3001',
+      },
+    },
+  },
   plugins: [devtools(), tailwindcss(), tanstackStart(), viteReact()],
 })
 

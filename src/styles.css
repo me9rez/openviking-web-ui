@@ -8,47 +8,59 @@
 }
 
 :root {
-  --sea-ink: #173a40;
-  --sea-ink-soft: #416166;
-  --lagoon: #4fb8b2;
-  --lagoon-deep: #328f97;
-  --palm: #2f6a4a;
-  --sand: #e7f0e8;
-  --foam: #f3faf5;
-  --surface: rgba(255, 255, 255, 0.74);
-  --surface-strong: rgba(255, 255, 255, 0.9);
-  --line: rgba(23, 58, 64, 0.14);
-  --inset-glint: rgba(255, 255, 255, 0.82);
-  --kicker: rgba(47, 106, 74, 0.9);
-  --bg-base: #e7f3ec;
-  --header-bg: rgba(251, 255, 248, 0.84);
-  --chip-bg: rgba(255, 255, 255, 0.8);
-  --chip-line: rgba(47, 106, 74, 0.18);
-  --link-bg-hover: rgba(255, 255, 255, 0.9);
-  --hero-a: rgba(79, 184, 178, 0.36);
-  --hero-b: rgba(47, 106, 74, 0.2);
+  --sea-ink: #16232f;
+  --sea-ink-soft: #4c5e6f;
+  --lagoon: #4f89d8;
+  --lagoon-deep: #2e5d9a;
+  --palm: #3b5f7a;
+  --sand: #f2f5f9;
+  --foam: #f6f8fc;
+  --surface: rgba(255, 255, 255, 0.9);
+  --surface-strong: rgba(255, 255, 255, 0.96);
+  --line: rgba(20, 40, 62, 0.12);
+  --inset-glint: rgba(255, 255, 255, 0.84);
+  --kicker: rgba(39, 83, 131, 0.92);
+  --bg-base: #eff3f8;
+  --header-bg: rgba(245, 248, 252, 0.92);
+  --chip-bg: rgba(255, 255, 255, 0.92);
+  --chip-line: rgba(52, 83, 112, 0.2);
+  --link-bg-hover: rgba(237, 243, 250, 0.95);
+  --hero-a: rgba(80, 133, 201, 0.1);
+  --hero-b: rgba(67, 102, 141, 0.08);
+  --sider-bg: #101a26;
+  --sider-surface: #152233;
+  --sider-line: rgba(198, 218, 242, 0.14);
+  --sider-ink: #cfdcf0;
+  --sider-ink-soft: #8fa3bf;
+  --sider-active: #2b4f7b;
 }
 
 :root[data-theme="dark"] {
-  --sea-ink: #d7ece8;
-  --sea-ink-soft: #afcdc8;
-  --lagoon: #60d7cf;
-  --lagoon-deep: #8de5db;
-  --palm: #6ec89a;
-  --sand: #0f1a1e;
-  --foam: #101d22;
-  --surface: rgba(16, 30, 34, 0.8);
-  --surface-strong: rgba(15, 27, 31, 0.92);
-  --line: rgba(141, 229, 219, 0.18);
-  --inset-glint: rgba(194, 247, 238, 0.14);
-  --kicker: #b8efe5;
-  --bg-base: #0a1418;
-  --header-bg: rgba(10, 20, 24, 0.8);
-  --chip-bg: rgba(13, 28, 32, 0.9);
-  --chip-line: rgba(141, 229, 219, 0.24);
-  --link-bg-hover: rgba(24, 44, 49, 0.8);
-  --hero-a: rgba(96, 215, 207, 0.18);
-  --hero-b: rgba(110, 200, 154, 0.12);
+  --sea-ink: #dbe7f4;
+  --sea-ink-soft: #9fb0c8;
+  --lagoon: #79aef1;
+  --lagoon-deep: #9ac4ff;
+  --palm: #7e9dc0;
+  --sand: #0f1622;
+  --foam: #121b2a;
+  --surface: rgba(17, 27, 41, 0.84);
+  --surface-strong: rgba(15, 24, 37, 0.92);
+  --line: rgba(140, 174, 219, 0.22);
+  --inset-glint: rgba(169, 199, 238, 0.14);
+  --kicker: #a2b9d8;
+  --bg-base: #0b111b;
+  --header-bg: rgba(10, 16, 25, 0.88);
+  --chip-bg: rgba(14, 24, 39, 0.9);
+  --chip-line: rgba(144, 176, 219, 0.28);
+  --link-bg-hover: rgba(20, 31, 49, 0.88);
+  --hero-a: rgba(84, 132, 194, 0.15);
+  --hero-b: rgba(77, 109, 149, 0.1);
+  --sider-bg: #09121d;
+  --sider-surface: #0f1d2e;
+  --sider-line: rgba(150, 185, 228, 0.16);
+  --sider-ink: #cad9f0;
+  --sider-ink-soft: #8aa0be;
+  --sider-active: #244a77;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -93,8 +105,7 @@ body {
   background:
     radial-gradient(1100px 620px at -8% -10%, var(--hero-a), transparent 58%),
     radial-gradient(1050px 620px at 112% -12%, var(--hero-b), transparent 62%),
-    radial-gradient(720px 380px at 50% 115%, rgba(79, 184, 178, 0.1), transparent 68%),
-    linear-gradient(180deg, color-mix(in oklab, var(--sand) 68%, white) 0%, var(--foam) 44%, var(--bg-base) 100%);
+    linear-gradient(180deg, color-mix(in oklab, var(--sand) 74%, white) 0%, var(--foam) 50%, var(--bg-base) 100%);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -106,7 +117,7 @@ body::before {
   inset: 0;
   pointer-events: none;
   z-index: -1;
-  opacity: 0.28;
+  opacity: 0.1;
   background:
     radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.8), transparent 34%),
     radial-gradient(circle at 78% 26%, rgba(79, 184, 178, 0.2), transparent 42%),
@@ -119,12 +130,152 @@ body::after {
   inset: 0;
   pointer-events: none;
   z-index: -1;
-  opacity: 0.14;
+  opacity: 0.04;
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
   background-size: 28px 28px;
   mask-image: radial-gradient(circle at 50% 30%, black, transparent 78%);
+}
+
+.app-shell {
+  height: 100vh;
+  display: flex;
+  overflow: hidden;
+}
+
+.app-sider {
+  width: 252px;
+  flex-direction: column;
+  border-right: 1px solid var(--sider-line);
+  background:
+    linear-gradient(180deg, var(--sider-bg) 0%, color-mix(in oklab, var(--sider-bg) 82%, #1f3550) 100%);
+}
+
+.app-sider-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--sider-ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  padding: 1.2rem 1rem;
+  border-bottom: 1px solid var(--sider-line);
+}
+
+.app-sider-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #72a8f2, #97bcf3);
+}
+
+.app-sider-nav {
+  padding: 1rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.app-sider-bottom {
+  margin-top: auto;
+  padding: 0.9rem 0.75rem;
+  border-top: 1px solid var(--sider-line);
+}
+
+.app-sider-link {
+  border-radius: 0.75rem;
+  color: var(--sider-ink-soft);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0.62rem 0.75rem;
+}
+
+.app-sider-link:hover {
+  color: var(--sider-ink);
+  background: color-mix(in oklab, var(--sider-surface) 90%, white 10%);
+}
+
+.app-sider-link.is-active {
+  color: var(--sider-ink);
+  background: color-mix(in oklab, var(--sider-active) 88%, white 12%);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--sider-active) 56%, white 44%);
+}
+
+.app-main {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.app-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 64px;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--header-bg);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.app-topbar-left,
+.app-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.app-page-title {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--sea-ink);
+  letter-spacing: 0.01em;
+}
+
+.app-content {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.app-drawer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.app-footer {
+  border-top: 1px solid var(--line);
+  background: color-mix(in oklab, var(--header-bg) 92%, transparent 8%);
+  padding: 0.9rem 1rem;
+}
+
+.app-footer-inner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--sea-ink-soft);
+}
+
+@media (max-width: 1023px) {
+  .app-footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 a {
@@ -248,6 +399,19 @@ a {
   animation: rise-in 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+.observer-status-pre {
+  margin: 0;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--line);
+  background: color-mix(in oklab, var(--surface-strong) 90%, white 10%);
+  overflow-x: auto;
+  white-space: pre;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
 @keyframes rise-in {
   from {
     opacity: 0;
@@ -258,4 +422,3 @@ a {
     transform: translateY(0);
   }
 }
-

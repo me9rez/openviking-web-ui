@@ -57,11 +57,11 @@ export default function Header() {
             Home
           </Link>
           <Link
-            to="/about"
+            to="/admin/accounts"
             className="nav-link"
             activeProps={{ className: 'nav-link is-active' }}
           >
-            About
+            Admin
           </Link>
           <a
             href="https://tanstack.com/start/latest/docs/framework/react/overview"

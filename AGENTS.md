@@ -16,6 +16,7 @@
 - `pnpm build`：执行 Vite 生产构建。
 - `pnpm preview`：本地预览构建产物。
 - `pnpm test`：运行 Vitest 测试（单次）。
+- `pnpm typecheck`：运行 typescript 类型检查。
 
 可选类型检查（当前无独立脚本）：
 - `pnpm exec tsc --noEmit`
