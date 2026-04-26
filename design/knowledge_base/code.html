@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#ededf9",
+                        "on-surface": "#191b23",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "surface-variant": "#e1e2ed",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e1e2ed",
+                        "on-background": "#191b23",
+                        "secondary-fixed": "#d3e4fe",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#360f00",
+                        "primary-fixed": "#dbe1ff",
+                        "surface": "#faf8ff",
+                        "surface-container-low": "#f3f3fe",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "inverse-on-surface": "#f0f0fb",
+                        "tertiary": "#943700",
+                        "on-primary-fixed": "#00174b",
+                        "surface-dim": "#d9d9e5",
+                        "tertiary-container": "#bc4800",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#eeefff",
+                        "inverse-primary": "#b4c5ff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "secondary": "#505f76",
+                        "surface-container-high": "#e7e7f3",
+                        "secondary-container": "#d0e1fb",
+                        "inverse-surface": "#2e3039",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#0053db",
+                        "outline-variant": "#c3c6d7",
+                        "error": "#ba1a1a",
+                        "outline": "#737686",
+                        "background": "#faf8ff",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#faf8ff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-tertiary-container": "#ffede6",
+                        "tertiary-fixed": "#ffdbcd",
+                        "on-surface-variant": "#434655",
+                        "on-secondary-container": "#54647a",
+                        "primary": "#004ac6",
+                        "on-error-container": "#93000a",
+                        "primary-container": "#2563eb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container_max_width": "1200px",
+                        "margin-page": "32px",
+                        "sidebar_width": "240px",
+                        "gap-sm": "8px",
+                        "gap-lg": "24px",
+                        "gap-xs": "4px",
+                        "base_unit": "4px",
+                        "gap-md": "16px"
+                    },
+                    "fontFamily": {
+                        "h1": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "h2": ["Inter"],
+                        "code": ["monospace"],
+                        "body-base": ["Inter"],
+                        "h3": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h1": ["30px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "code": ["13px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "h3": ["18px", {"lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "600"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #faf8ff;
+        }
+    </style>
+</head>
+<body class="font-body-base text-on-surface antialiased">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[240px] border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col overflow-y-auto px-3 py-4 font-sans antialiased text-sm font-medium tracking-tight">
+<div class="mb-8 px-3">
+<h2 class="text-lg font-bold text-slate-900 dark:text-slate-50">Team Context Hub</h2>
+<p class="text-[11px] text-slate-500 font-normal">Workforce Intelligence</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400 border-l-2 border-blue-600 rounded-r-lg font-bold" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span>Knowledge Base</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="upload_file">upload_file</span>
+<span>Upload</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span>AI Q&amp;A</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="lock">lock</span>
+<span>Permissions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings_input_component">settings_input_component</span>
+<span>Model Config</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="integration_instructions">integration_instructions</span>
+<span>OpenClaw Integration</span>
+</a>
+</nav>
+<div class="mt-auto pt-4 border-t border-slate-100">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span>User Profile</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<div class="ml-[240px] min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-40 w-full border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-between h-14 px-6">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md group focus-within:ring-2 focus-within:ring-blue-500/20 rounded-lg">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg py-1.5 pl-10 pr-4 text-sm focus:outline-none focus:border-blue-500" placeholder="Search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-600 hover:text-slate-900 transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-600 hover:text-slate-900 transition-colors">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+</div>
+</header>
+<!-- Knowledge Base Header Area -->
+<main class="p-8 flex-1">
+<div class="mb-8 flex items-center justify-between">
+<div>
+<h1 class="font-h1 text-h1 text-on-surface">知识库</h1>
+<p class="text-on-surface-variant font-body-sm mt-1">管理和检索团队的核心知识资产</p>
+</div>
+<div class="flex gap-3">
+<button class="bg-white border border-slate-200 px-4 py-2 rounded-lg text-sm font-semibold text-on-surface hover:bg-slate-50 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">create_new_folder</span>
+                        新建文件夹
+                    </button>
+<button class="bg-primary text-white px-6 py-2 rounded-lg text-sm font-semibold hover:bg-blue-700 transition-all shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">upload</span>
+                        上传
+                    </button>
+</div>
+</div>
+<!-- Bento Layout Content -->
+<div class="flex gap-6 h-[calc(100vh-280px)]">
+<!-- Left Sidebar: Folder Tree -->
+<div class="w-64 flex flex-col gap-4">
+<div class="bg-white border border-slate-200 rounded-xl p-4 h-full shadow-sm">
+<h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 px-2">目录树</h3>
+<nav class="space-y-1">
+<a class="flex items-center justify-between px-3 py-2 bg-blue-50 text-blue-700 rounded-lg group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]" data-weight="fill">folder_open</span>
+<span class="text-sm font-medium">全部文档</span>
+</div>
+<span class="text-xs bg-blue-200/50 px-1.5 py-0.5 rounded text-blue-800">128</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 text-slate-600 hover:bg-slate-50 rounded-lg group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">folder</span>
+<span class="text-sm">产品文档</span>
+</div>
+</a>
+<a class="flex items-center justify-between px-3 py-2 text-slate-600 hover:bg-slate-50 rounded-lg group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">folder</span>
+<span class="text-sm">技术文档</span>
+</div>
+</a>
+<a class="flex items-center justify-between px-3 py-2 text-slate-600 hover:bg-slate-50 rounded-lg group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">cloud_sync</span>
+<span class="text-sm">OpenClaw</span>
+</div>
+</a>
+<a class="flex items-center justify-between px-3 py-2 text-slate-600 hover:bg-slate-50 rounded-lg group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">quiz</span>
+<span class="text-sm">FAQ</span>
+</div>
+</a>
+<div class="my-4 border-t border-slate-100"></div>
+<a class="flex items-center justify-between px-3 py-2 text-slate-400 hover:bg-slate-50 rounded-lg group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">delete_outline</span>
+<span class="text-sm">回收站</span>
+</div>
+</a>
+</nav>
+</div>
+</div>
+<!-- Right Canvas: Document Table -->
+<div class="flex-1 flex flex-col bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto flex-1">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50/50 border-b border-slate-200">
+<th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase">文件名</th>
+<th class="px-4 py-4 text-xs font-semibold text-slate-500 uppercase">类型</th>
+<th class="px-4 py-4 text-xs font-semibold text-slate-500 uppercase">状态</th>
+<th class="px-4 py-4 text-xs font-semibold text-slate-500 uppercase">Viking URI</th>
+<th class="px-4 py-4 text-xs font-semibold text-slate-500 uppercase">更新时间</th>
+<th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase text-right">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-blue-500">description</span>
+<span class="font-medium text-slate-900">2024年Q3产品战略路线图.pdf</span>
+</div>
+</td>
+<td class="px-4 py-4"><span class="text-xs bg-slate-100 px-2 py-1 rounded">PDF</span></td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+<span class="text-xs text-slate-600">已导入</span>
+</div>
+</td>
+<td class="px-4 py-4 font-mono text-[11px] text-slate-400">viking://ctx-01/prod/strat_q3_2024</td>
+<td class="px-4 py-4 text-xs text-slate-500">2023-10-24 14:20</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-blue-600 transition-colors"><span class="material-symbols-outlined">more_horiz</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-orange-500">article</span>
+<span class="font-medium text-slate-900">OpenClaw API 集成规范 v2.md</span>
+</div>
+</td>
+<td class="px-4 py-4"><span class="text-xs bg-slate-100 px-2 py-1 rounded">Markdown</span></td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></div>
+<span class="text-xs text-slate-600">导入中</span>
+</div>
+</td>
+<td class="px-4 py-4 font-mono text-[11px] text-slate-400">viking://ctx-01/tech/openclaw_v2_spec</td>
+<td class="px-4 py-4 text-xs text-slate-500">2023-10-24 16:05</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-blue-600 transition-colors"><span class="material-symbols-outlined">more_horiz</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400">table_chart</span>
+<span class="font-medium text-slate-900">团队绩效评估指标体系.xlsx</span>
+</div>
+</td>
+<td class="px-4 py-4"><span class="text-xs bg-slate-100 px-2 py-1 rounded">Excel</span></td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-slate-300"></div>
+<span class="text-xs text-slate-600">未导入</span>
+</div>
+</td>
+<td class="px-4 py-4 font-mono text-[11px] text-slate-400">--</td>
+<td class="px-4 py-4 text-xs text-slate-500">2023-10-22 09:12</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-blue-600 transition-colors"><span class="material-symbols-outlined">more_horiz</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-blue-500">description</span>
+<span class="font-medium text-slate-900">核心架构设计文档_final.pdf</span>
+</div>
+</td>
+<td class="px-4 py-4"><span class="text-xs bg-slate-100 px-2 py-1 rounded">PDF</span></td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+<span class="text-xs text-slate-600">已导入</span>
+</div>
+</td>
+<td class="px-4 py-4 font-mono text-[11px] text-slate-400">viking://ctx-01/arch/core_design_final</td>
+<td class="px-4 py-4 text-xs text-slate-500">2023-10-21 18:30</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-blue-600 transition-colors"><span class="material-symbols-outlined">more_horiz</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400">movie</span>
+<span class="font-medium text-slate-900">新员工入职培训视频.mp4</span>
+</div>
+</td>
+<td class="px-4 py-4"><span class="text-xs bg-slate-100 px-2 py-1 rounded">Video</span></td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-slate-300"></div>
+<span class="text-xs text-slate-600">未导入</span>
+</div>
+</td>
+<td class="px-4 py-4 font-mono text-[11px] text-slate-400">--</td>
+<td class="px-4 py-4 text-xs text-slate-500">2023-10-20 11:45</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-blue-600 transition-colors"><span class="material-symbols-outlined">more_horiz</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Footer: Pagination -->
+<footer class="px-6 py-4 border-t border-slate-100 flex items-center justify-between bg-slate-50/30">
+<div class="text-xs text-slate-500">
+                            共 <span class="font-semibold text-slate-700">128</span> 条数据
+                        </div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-slate-200 transition-colors"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary text-white text-xs font-bold">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-slate-200 transition-colors text-xs">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-slate-200 transition-colors text-xs">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-slate-200 transition-colors text-xs">4</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-slate-200 transition-colors text-xs">5</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-slate-200 transition-colors"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs text-slate-500">每页</span>
+<select class="bg-white border border-slate-200 rounded px-2 py-1 text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none">
+<option>20 条/页</option>
+<option>50 条/页</option>
+<option>100 条/页</option>
+</select>
+</div>
+</div>
+</footer>
+</div>
+</div>
+</main>
+</div>
+<!-- Floating Action Button Contextual Check -->
+<!-- FAB is suppressed here as it's a detail/dashboard management screen -->
+</body></html>

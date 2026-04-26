@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#ededf9",
+                        "on-surface": "#191b23",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "surface-variant": "#e1e2ed",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e1e2ed",
+                        "on-background": "#191b23",
+                        "secondary-fixed": "#d3e4fe",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#360f00",
+                        "primary-fixed": "#dbe1ff",
+                        "surface": "#faf8ff",
+                        "surface-container-low": "#f3f3fe",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "inverse-on-surface": "#f0f0fb",
+                        "tertiary": "#943700",
+                        "on-primary-fixed": "#00174b",
+                        "surface-dim": "#d9d9e5",
+                        "tertiary-container": "#bc4800",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#eeefff",
+                        "inverse-primary": "#b4c5ff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "secondary": "#505f76",
+                        "surface-container-high": "#e7e7f3",
+                        "secondary-container": "#d0e1fb",
+                        "inverse-surface": "#2e3039",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#0053db",
+                        "outline-variant": "#c3c6d7",
+                        "error": "#ba1a1a",
+                        "outline": "#737686",
+                        "background": "#faf8ff",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#faf8ff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-tertiary-container": "#ffede6",
+                        "tertiary-fixed": "#ffdbcd",
+                        "on-surface-variant": "#434655",
+                        "on-secondary-container": "#54647a",
+                        "primary": "#004ac6",
+                        "on-error-container": "#93000a",
+                        "primary-container": "#2563eb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container_max_width": "1200px",
+                        "margin-page": "32px",
+                        "sidebar_width": "240px",
+                        "gap-sm": "8px",
+                        "gap-lg": "24px",
+                        "gap-xs": "4px",
+                        "base_unit": "4px",
+                        "gap-md": "16px"
+                    },
+                    "fontFamily": {
+                        "h1": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "h2": ["Inter"],
+                        "code": ["monospace"],
+                        "body-base": ["Inter"],
+                        "h3": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h1": ["30px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "code": ["13px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "h3": ["18px", {"lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "600"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full w-[240px] border-r border-slate-200 bg-white dark:bg-slate-900 flex flex-col px-3 py-4 z-50">
+<div class="mb-8 px-2 flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+</div>
+<div>
+<div class="text-lg font-bold text-slate-900 dark:text-slate-50 leading-tight">Team Context Hub</div>
+<div class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Workforce Intelligence</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-sans antialiased text-sm font-medium tracking-tight">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-sans antialiased text-sm font-medium tracking-tight">Knowledge Base</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="upload_file">upload_file</span>
+<span class="font-sans antialiased text-sm font-medium tracking-tight">Upload</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400 border-l-2 border-blue-600 transition-colors duration-150 rounded-r-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="psychology" data-weight="fill" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<span class="font-sans antialiased text-sm font-medium tracking-tight">AI Q&amp;A</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="lock">lock</span>
+<span class="font-sans antialiased text-sm font-medium tracking-tight">Permissions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="settings_input_component">settings_input_component</span>
+<span class="font-sans antialiased text-sm font-medium tracking-tight">Model Config</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="integration_instructions">integration_instructions</span>
+<span class="font-sans antialiased text-sm font-medium tracking-tight">OpenClaw Integration</span>
+</a>
+</nav>
+<div class="mt-auto pt-4 border-t border-slate-100 dark:border-slate-800">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="font-sans antialiased text-sm font-medium tracking-tight">User Profile</span>
+</a>
+</div>
+</aside>
+<!-- Top Bar -->
+<header class="fixed top-0 right-0 left-[240px] h-14 bg-white/80 dark:bg-slate-950/80 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-6 z-40">
+<div class="flex items-center gap-4">
+<h1 class="font-h1 text-h1 text-on-surface">AI 问答</h1>
+<button class="bg-primary text-white px-4 py-1.5 rounded-lg flex items-center gap-2 hover:bg-blue-700 transition-colors active:scale-[0.98] font-semibold text-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                新建对话
+            </button>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+<span class="material-symbols-outlined text-[18px]" data-icon="search">search</span>
+</span>
+<input class="pl-10 pr-4 py-1.5 bg-slate-100 border-none rounded-lg text-sm w-64 focus:ring-2 focus:ring-primary/20" placeholder="Search..." type="text"/>
+</div>
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+</div>
+</header>
+<!-- Main Content Layout -->
+<main class="ml-[240px] mt-14 h-[calc(100vh-3.5rem)] flex overflow-hidden">
+<!-- Left: Session List (Col 1) -->
+<section class="w-72 border-r border-slate-200 bg-surface-container-lowest flex flex-col shrink-0">
+<div class="p-4 border-b border-slate-100">
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+<span class="material-symbols-outlined text-[16px]" data-icon="search">search</span>
+</span>
+<input class="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded text-sm focus:ring-1 focus:ring-primary outline-none" placeholder="搜索历史..." type="text"/>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-2 space-y-4">
+<div>
+<h3 class="font-label-caps text-label-caps text-slate-400 px-3 py-2 uppercase">Today</h3>
+<div class="space-y-1">
+<button class="w-full text-left px-3 py-2.5 bg-primary/5 border border-primary/20 rounded-lg text-primary text-sm font-medium flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="chat_bubble">chat_bubble</span>
+                            OpenClaw auth 详解
+                        </button>
+<button class="w-full text-left px-3 py-2.5 hover:bg-slate-50 rounded-lg text-slate-600 text-sm flex items-center gap-2 group">
+<span class="material-symbols-outlined text-[18px] text-slate-400" data-icon="chat_bubble">chat_bubble</span>
+                            模型配置同步问题
+                        </button>
+</div>
+</div>
+<div>
+<h3 class="font-label-caps text-label-caps text-slate-400 px-3 py-2 uppercase">Yesterday</h3>
+<div class="space-y-1">
+<button class="w-full text-left px-3 py-2.5 hover:bg-slate-50 rounded-lg text-slate-600 text-sm flex items-center gap-2 group">
+<span class="material-symbols-outlined text-[18px] text-slate-400" data-icon="chat_bubble">chat_bubble</span>
+                            权限系统架构概述
+                        </button>
+<button class="w-full text-left px-3 py-2.5 hover:bg-slate-50 rounded-lg text-slate-600 text-sm flex items-center gap-2 group">
+<span class="material-symbols-outlined text-[18px] text-slate-400" data-icon="chat_bubble">chat_bubble</span>
+                            如何更新知识库？
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Middle: Chat Area (Col 2) -->
+<section class="flex-1 flex flex-col bg-slate-50 relative min-w-0">
+<div class="flex-1 overflow-y-auto p-6 space-y-8 custom-scrollbar">
+<!-- User Question -->
+<div class="flex justify-end">
+<div class="max-w-[80%] bg-primary text-white p-4 rounded-2xl rounded-tr-none shadow-md">
+<p class="font-body-base text-body-base">请详细解释一下 OpenClaw 模块目前支持的所有身份验证类型，以及如何正确配置 API Key 访问。</p>
+</div>
+</div>
+<!-- AI Response Card -->
+<div class="flex gap-4 items-start">
+<div class="w-8 h-8 rounded bg-blue-600 flex-shrink-0 flex items-center justify-center text-white shadow-lg">
+<span class="material-symbols-outlined text-[20px]" data-icon="bolt">bolt</span>
+</div>
+<div class="flex-1 max-w-[90%]">
+<div class="bg-white border border-slate-200 p-6 rounded-2xl shadow-sm space-y-4">
+<h4 class="font-h3 text-h3 text-on-surface">OpenClaw 身份验证概览</h4>
+<p class="font-body-base text-body-base text-slate-700">OpenClaw 模块支持以下三种主要的身份验证方式：</p>
+<ol class="space-y-4 list-decimal list-inside font-body-base text-body-base text-slate-700 pl-2">
+<li class="font-semibold text-slate-900">API Key 认证 (推荐)
+                                    <p class="ml-6 mt-1 font-normal text-slate-600">最常用的方式。在请求头中包含 `Authorization: Bearer <your_key>` 即可。您可以在 "Model Config" 页面生成长效 Key。</your_key></p>
+</li>
+<li class="font-semibold text-slate-900">OAuth2 流
+                                    <p class="ml-6 mt-1 font-normal text-slate-600">适用于第三方集成，通过标准 Auth Code 或 Client Credentials 换取临时令牌。</p>
+</li>
+<li class="font-semibold text-slate-900">基于角色的令牌 (RBAC Token)
+                                    <p class="ml-6 mt-1 font-normal text-slate-600">针对特定职能范围签发的受限令牌，权限由 "Permissions" 模块统一管理。</p>
+</li>
+</ol>
+<div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+<div class="flex gap-2">
+<button class="p-1.5 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-600 transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="content_copy">content_copy</span>
+</button>
+<button class="p-1.5 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-600 transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="thumb_up">thumb_up</span>
+</button>
+<button class="p-1.5 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-600 transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="thumb_down">thumb_down</span>
+</button>
+</div>
+<span class="text-[10px] text-slate-400 uppercase tracking-widest font-bold">Generated by TeamHub v2.0</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Input Bar -->
+<div class="p-4 border-t border-slate-200 bg-white/50 backdrop-blur-md">
+<div class="max-w-4xl mx-auto relative">
+<textarea class="w-full pl-4 pr-12 py-3 bg-white border border-slate-300 rounded-xl shadow-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all resize-none font-body-base text-body-base" placeholder="输入您的问题..." rows="1"></textarea>
+<button class="absolute right-2 top-2 p-2 bg-primary text-white rounded-lg hover:bg-blue-700 transition-colors">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+</div>
+<div class="mt-2 text-center">
+<p class="text-[11px] text-slate-400">按 Enter 发送，Shift + Enter 换行</p>
+</div>
+</div>
+</section>
+<!-- Right: Source References (Col 3) -->
+<section class="w-80 border-l border-slate-200 bg-surface-container-low overflow-y-auto custom-scrollbar p-4 flex flex-col">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-blue-600" data-icon="folder_managed">folder_managed</span>
+<h2 class="font-h3 text-h3 text-on-surface">来源引用</h2>
+</div>
+<div class="space-y-4">
+<!-- Source Card 1 -->
+<div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm hover:border-primary/40 transition-colors group cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="bg-blue-50 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">DOCX</span>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-emerald-500" data-icon="trending_up">trending_up</span>
+<span class="text-[12px] font-semibold text-slate-500">98%</span>
+</div>
+</div>
+<h5 class="font-body-base font-semibold text-slate-900 truncate mb-1">OpenClaw_Auth_Specs.pdf</h5>
+<code class="text-[10px] text-slate-400 block truncate mb-2">/internal/docs/security/auth-specs.pdf</code>
+<div class="bg-slate-50 p-2 rounded text-[12px] text-slate-600 font-body-sm leading-relaxed relative">
+                        "...模块目前支持 API Key, OAuth2 以及 RBAC。其中 API Key 的有效期可以通过管理后台设置..."
+                        <div class="mt-2 text-right text-[10px] text-slate-400">Line: 124-132</div>
+</div>
+</div>
+<!-- Source Card 2 -->
+<div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm hover:border-primary/40 transition-colors group cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="bg-purple-50 text-purple-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">CONFIG</span>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-yellow-500" data-icon="trending_up">trending_up</span>
+<span class="text-[12px] font-semibold text-slate-500">82%</span>
+</div>
+</div>
+<h5 class="font-body-base font-semibold text-slate-900 truncate mb-1">system_config.yaml</h5>
+<code class="text-[10px] text-slate-400 block truncate mb-2">/core/config/system_config.yaml</code>
+<div class="bg-slate-50 p-2 rounded text-[12px] text-slate-600 font-body-sm leading-relaxed relative">
+                        "auth_methods: [api_key, oauth, rbac] default_provider: internal_vault..."
+                        <div class="mt-2 text-right text-[10px] text-slate-400">Line: 45-50</div>
+</div>
+</div>
+<!-- Source Card 3 -->
+<div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm hover:border-primary/40 transition-colors group cursor-pointer opacity-80">
+<div class="flex justify-between items-start mb-2">
+<span class="bg-orange-50 text-orange-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">WIKI</span>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-slate-400" data-icon="trending_up">trending_up</span>
+<span class="text-[12px] font-semibold text-slate-500">45%</span>
+</div>
+</div>
+<h5 class="font-body-base font-semibold text-slate-900 truncate mb-1">Integration_Guide_v1.md</h5>
+<code class="text-[10px] text-slate-400 block truncate mb-2">/wiki/guides/integration-v1.md</code>
+<div class="bg-slate-50 p-2 rounded text-[12px] text-slate-600 font-body-sm leading-relaxed relative italic">
+                        "...身份验证是任何集成的基础。在 OpenClaw 中，我们采用层级式的权限策略..."
+                        <div class="mt-2 text-right text-[10px] text-slate-400">Line: 20-25</div>
+</div>
+</div>
+</div>
+<!-- Knowledge Base Summary -->
+<div class="mt-auto p-4 bg-primary/5 rounded-xl border border-primary/10">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="info">info</span>
+<span class="text-xs font-bold text-primary uppercase">Knowledge Graph</span>
+</div>
+<p class="text-[11px] text-slate-600 leading-relaxed">
+                    当前回答基于 3 个主要文档和 122 个代码段。系统置信度为 **高**。
+                </p>
+<div class="mt-3 w-full bg-slate-200 h-1 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[85%]"></div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button - Only on relevant screens -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+</button>
+</body></html>

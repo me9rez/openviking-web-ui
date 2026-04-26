@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>上传文档 - Team Context Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#ededf9",
+                        "on-surface": "#191b23",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "surface-variant": "#e1e2ed",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e1e2ed",
+                        "on-background": "#191b23",
+                        "secondary-fixed": "#d3e4fe",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#360f00",
+                        "primary-fixed": "#dbe1ff",
+                        "surface": "#faf8ff",
+                        "surface-container-low": "#f3f3fe",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "inverse-on-surface": "#f0f0fb",
+                        "tertiary": "#943700",
+                        "on-primary-fixed": "#00174b",
+                        "surface-dim": "#d9d9e5",
+                        "tertiary-container": "#bc4800",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#eeefff",
+                        "inverse-primary": "#b4c5ff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "secondary": "#505f76",
+                        "surface-container-high": "#e7e7f3",
+                        "secondary-container": "#d0e1fb",
+                        "inverse-surface": "#2e3039",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#0053db",
+                        "outline-variant": "#c3c6d7",
+                        "error": "#ba1a1a",
+                        "outline": "#737686",
+                        "background": "#faf8ff",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#faf8ff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-tertiary-container": "#ffede6",
+                        "tertiary-fixed": "#ffdbcd",
+                        "on-surface-variant": "#434655",
+                        "on-secondary-container": "#54647a",
+                        "primary": "#004ac6",
+                        "on-error-container": "#93000a",
+                        "primary-container": "#2563eb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container_max_width": "1200px",
+                        "margin-page": "32px",
+                        "sidebar_width": "240px",
+                        "gap-sm": "8px",
+                        "gap-lg": "24px",
+                        "gap-xs": "4px",
+                        "base_unit": "4px",
+                        "gap-md": "16px"
+                    },
+                    "fontFamily": {
+                        "h1": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "h2": ["Inter"],
+                        "code": ["monospace"],
+                        "body-base": ["Inter"],
+                        "h3": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h1": ["30px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "code": ["13px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "h3": ["18px", {"lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "600"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #faf8ff;
+            color: #191b23;
+        }
+    </style>
+</head>
+<body class="font-body-base antialiased">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full w-[240px] border-r border-slate-200 bg-white z-50 flex flex-col h-full overflow-y-auto px-3 py-4 font-sans antialiased text-sm font-medium tracking-tight">
+<div class="mb-8 px-2">
+<h1 class="text-lg font-bold text-slate-900">Team Context Hub</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold">Workforce Intelligence</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-50 transition-colors duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-50 transition-colors duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span>Knowledge Base</span>
+</a>
+<!-- Active State: Upload -->
+<a class="flex items-center gap-3 px-3 py-2 bg-slate-100 text-blue-600 border-l-2 border-blue-600 transition-colors duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="upload_file">upload_file</span>
+<span>Upload</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-50 transition-colors duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span>AI Q&amp;A</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-50 transition-colors duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="lock">lock</span>
+<span>Permissions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-50 transition-colors duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="settings_input_component">settings_input_component</span>
+<span>Model Config</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-50 transition-colors duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="integration_instructions">integration_instructions</span>
+<span>OpenClaw Integration</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-slate-100 pt-4">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-50 transition-colors duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span>User Profile</span>
+</a>
+</div>
+</aside>
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-40 w-full border-b border-slate-200 bg-slate-50/80 backdrop-blur-sm flex items-center justify-between h-14 px-6 ml-[240px] max-w-[calc(100%-240px)]">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="relative w-full focus-within:ring-2 focus-within:ring-blue-500/20 rounded-lg">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 pointer-events-none">
+<span class="material-symbols-outlined text-lg" data-icon="search">search</span>
+</span>
+<input class="block w-full bg-white border border-slate-200 rounded-lg py-1.5 pl-10 pr-3 text-sm focus:ring-0 focus:border-blue-500 transition-all outline-none" placeholder="Search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4 text-slate-600">
+<button class="hover:text-slate-900 transition-colors">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<button class="hover:text-slate-900 transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 block h-2 w-2 rounded-full bg-blue-600 ring-2 ring-slate-50"></span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-[240px] p-8 max-w-5xl">
+<div class="mb-8">
+<h1 class="font-h1 text-h1 text-on-surface mb-2">上传文档</h1>
+<p class="text-on-surface-variant font-body-base">将业务资料整合进团队上下文中心，提升 AI 问答精度。</p>
+</div>
+<div class="grid grid-cols-12 gap-gap-lg">
+<!-- Upload Area (Bento-style large card) -->
+<div class="col-span-12 lg:col-span-8">
+<div class="relative group bg-white border-2 border-dashed border-outline-variant rounded-xl p-12 transition-all hover:border-primary/50 hover:bg-primary-container/5 cursor-pointer flex flex-col items-center justify-center min-h-[400px]">
+<div class="w-16 h-16 bg-primary-container/10 rounded-full flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform duration-200">
+<span class="material-symbols-outlined text-4xl" data-icon="cloud_upload">cloud_upload</span>
+</div>
+<div class="text-center">
+<h3 class="font-h3 text-h3 mb-2">拖拽文件到此处，或 <span class="text-primary hover:underline">点击上传</span></h3>
+<p class="font-body-base text-on-surface-variant mb-6">支持 PDF, DOCX, PPTX, TXT, MD (最大 50MB)</p>
+</div>
+<div class="flex flex-wrap justify-center gap-3">
+<div class="flex items-center gap-2 px-3 py-1.5 bg-surface-container-low border border-outline-variant rounded-lg">
+<span class="material-symbols-outlined text-sm text-slate-500" data-icon="description">description</span>
+<span class="text-xs font-medium text-on-surface-variant">PDF</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 bg-surface-container-low border border-outline-variant rounded-lg">
+<span class="material-symbols-outlined text-sm text-slate-500" data-icon="article">article</span>
+<span class="text-xs font-medium text-on-surface-variant">DOCX</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 bg-surface-container-low border border-outline-variant rounded-lg">
+<span class="material-symbols-outlined text-sm text-slate-500" data-icon="slideshow">slideshow</span>
+<span class="text-xs font-medium text-on-surface-variant">PPTX</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 bg-surface-container-low border border-outline-variant rounded-lg">
+<span class="material-symbols-outlined text-sm text-slate-500" data-icon="code">code</span>
+<span class="text-xs font-medium text-on-surface-variant">MARKDOWN</span>
+</div>
+</div>
+<input class="absolute inset-0 opacity-0 cursor-pointer" multiple="" type="file"/>
+</div>
+</div>
+<!-- Configuration Options (Side card) -->
+<div class="col-span-12 lg:col-span-4 space-y-gap-md">
+<div class="bg-white border border-outline-variant rounded-xl p-6 shadow-sm">
+<h2 class="font-h3 text-h3 mb-6">导入设置</h2>
+<div class="space-y-6">
+<!-- Folder Selection -->
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant uppercase mb-2">目标文件夹</label>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2.5 text-sm appearance-none focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
+<option>/产品文档</option>
+<option>/技术架构</option>
+<option>/市场调研</option>
+<option>/会议纪要</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-on-surface-variant pointer-events-none" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<!-- Checkboxes -->
+<div class="space-y-4">
+<label class="flex items-start gap-3 cursor-pointer group">
+<div class="relative flex items-center pt-1">
+<input checked="" class="h-4 w-4 rounded border-outline-variant text-primary focus:ring-primary/20 cursor-pointer" type="checkbox"/>
+</div>
+<div class="flex flex-col">
+<span class="font-body-base font-medium text-on-surface">上传后自动导入 OpenViking</span>
+<span class="text-xs text-on-surface-variant">立即同步至分布式向量数据库</span>
+</div>
+</label>
+<label class="flex items-start gap-3 cursor-pointer group">
+<div class="relative flex items-center pt-1">
+<input class="h-4 w-4 rounded border-outline-variant text-primary focus:ring-primary/20 cursor-pointer" type="checkbox"/>
+</div>
+<div class="flex flex-col">
+<span class="font-body-base font-medium text-on-surface">导入完成后生成摘要</span>
+<span class="text-xs text-on-surface-variant">使用 GPT-4o 生成文档核心摘要</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+<!-- Info Card -->
+<div class="bg-blue-50/50 border border-blue-100 rounded-xl p-6">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-blue-600" data-icon="info">info</span>
+<div>
+<p class="font-body-base text-blue-900 font-semibold mb-1">批量上传提示</p>
+<p class="text-xs text-blue-700 leading-relaxed">您可以同时选择最多 50 个文件。系统将按队列顺序进行向量化处理。</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom Action Bar -->
+<div class="fixed bottom-0 right-0 left-[240px] bg-white/80 backdrop-blur-md border-t border-slate-200 px-8 py-4 flex items-center justify-between z-40">
+<div class="flex items-center gap-4">
+<span class="text-sm text-on-surface-variant">已选择 0 个文件</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-6 py-2 rounded-lg text-sm font-semibold text-on-surface-variant hover:bg-slate-100 transition-colors active:scale-[0.98]">
+                    取消
+                </button>
+<button class="px-8 py-2 rounded-lg text-sm font-semibold bg-primary text-white hover:bg-primary/90 transition-all shadow-md shadow-primary/20 active:scale-[0.98]">
+                    上传并导入
+                </button>
+</div>
+</div>
+</main>
+<!-- Empty State / Background Texture -->
+<div class="fixed bottom-0 right-0 opacity-5 pointer-events-none -z-10 overflow-hidden">
+<svg fill="none" height="800" viewbox="0 0 800 800" width="800" xmlns="http://www.w3.org/2000/svg">
+<circle cx="400" cy="400" fill="url(#paint0_radial_hub)" r="400"></circle>
+<defs>
+<radialgradient cx="0" cy="0" gradienttransform="translate(400 400) rotate(90) scale(400)" gradientunits="userSpaceOnUse" id="paint0_radial_hub" r="1">
+<stop stop-color="#004ac6"></stop>
+<stop offset="1" stop-color="white" stop-opacity="0"></stop>
+</radialgradient>
+</defs>
+</svg>
+</div>
+</body></html>

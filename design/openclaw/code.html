@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OpenClaw Integration - Team Context Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#ededf9",
+                        "on-surface": "#191b23",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "surface-variant": "#e1e2ed",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e1e2ed",
+                        "on-background": "#191b23",
+                        "secondary-fixed": "#d3e4fe",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#360f00",
+                        "primary-fixed": "#dbe1ff",
+                        "surface": "#faf8ff",
+                        "surface-container-low": "#f3f3fe",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "inverse-on-surface": "#f0f0fb",
+                        "tertiary": "#943700",
+                        "on-primary-fixed": "#00174b",
+                        "surface-dim": "#d9d9e5",
+                        "tertiary-container": "#bc4800",
+                        "surface-container-high": "#e7e7f3",
+                        "secondary-container": "#d0e1fb",
+                        "inverse-surface": "#2e3039",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#0053db",
+                        "outline-variant": "#c3c6d7",
+                        "error": "#ba1a1a",
+                        "outline": "#737686",
+                        "background": "#faf8ff",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#faf8ff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-tertiary-container": "#ffede6",
+                        "tertiary-fixed": "#ffdbcd",
+                        "on-surface-variant": "#434655",
+                        "on-secondary-container": "#54647a",
+                        "primary": "#004ac6",
+                        "on-error-container": "#93000a",
+                        "primary-container": "#2563eb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container_max_width": "1200px",
+                        "margin-page": "32px",
+                        "sidebar_width": "240px",
+                        "gap-sm": "8px",
+                        "gap-lg": "24px",
+                        "gap-xs": "4px",
+                        "base_unit": "4px",
+                        "gap-md": "16px"
+                    },
+                    "fontFamily": {
+                        "h1": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "h2": ["Inter"],
+                        "code": ["monospace"],
+                        "body-base": ["Inter"],
+                        "h3": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h1": ["30px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "code": ["13px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "h3": ["18px", {"lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "600"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+            line-height: 1;
+        }
+        body {
+            background-color: #faf8ff;
+            color: #191b23;
+        }
+        .code-block {
+            scrollbar-width: thin;
+            scrollbar-color: #737686 transparent;
+        }
+    </style>
+</head>
+<body class="font-body-base text-body-base">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[240px] border-r border-slate-200 bg-white flex flex-col px-3 py-4 font-sans antialiased text-sm font-medium tracking-tight">
+<div class="mb-8 px-3">
+<h1 class="text-lg font-bold text-slate-900">Team Context Hub</h1>
+<p class="text-xs text-slate-500">Workforce Intelligence</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-50 transition-colors duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-50 transition-colors duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span>Knowledge Base</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-50 transition-colors duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="upload_file">upload_file</span>
+<span>Upload</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-50 transition-colors duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span>AI Q&amp;A</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-50 transition-colors duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="lock">lock</span>
+<span>Permissions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-50 transition-colors duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="settings_input_component">settings_input_component</span>
+<span>Model Config</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-slate-100 text-blue-600 border-l-2 border-blue-600 transition-colors duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="integration_instructions">integration_instructions</span>
+<span>OpenClaw Integration</span>
+</a>
+</nav>
+<div class="mt-auto pt-4 border-t border-slate-100">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-50 transition-colors duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span>User Profile</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<div class="ml-[240px] flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-40 w-full border-b border-slate-200 bg-slate-50/80 backdrop-blur-sm shadow-sm flex items-center justify-between h-14 px-6">
+<div class="flex items-center bg-white border border-slate-200 rounded-lg px-3 py-1.5 w-64 focus-within:ring-2 focus-within:ring-blue-500/20 transition-all">
+<span class="material-symbols-outlined text-slate-400 text-sm mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none p-0 text-sm focus:ring-0 w-full text-slate-600" placeholder="Search..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-600 hover:text-slate-900 transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-slate-600 hover:text-slate-900 transition-colors">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-xs border border-blue-200">
+                    TC
+                </div>
+</div>
+</header>
+<!-- Page Content -->
+<main class="p-8 flex-1 max-w-[1200px] mx-auto w-full">
+<div class="mb-8">
+<h2 class="font-h1 text-h1 text-on-surface">OpenClaw 集成</h2>
+<p class="font-body-base text-on-surface-variant mt-2">Connect your internal workflows with the Team Context Hub engine via standard API protocols.</p>
+</div>
+<!-- Top Config Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md mb-gap-lg">
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm transition-all hover:shadow-md">
+<label class="font-label-caps text-label-caps text-outline block mb-2">QUERY ENDPOINT</label>
+<div class="flex items-center gap-2 bg-surface-container-low p-3 rounded-lg border border-outline-variant">
+<code class="font-code text-code text-on-surface flex-1 overflow-hidden text-ellipsis whitespace-nowrap">https://api.context-hub.ai/v1/openclaw/query</code>
+<button class="p-1 hover:bg-surface-variant rounded transition-colors text-primary">
+<span class="material-symbols-outlined text-lg" data-icon="content_copy">content_copy</span>
+</button>
+</div>
+</div>
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm transition-all hover:shadow-md">
+<label class="font-label-caps text-label-caps text-outline block mb-2">API KEY</label>
+<div class="flex items-center gap-2 bg-surface-container-low p-3 rounded-lg border border-outline-variant">
+<code class="font-code text-code text-on-surface flex-1">tch_••••••••••••••••••••3a9f</code>
+<button class="flex items-center gap-1 px-3 py-1 bg-white border border-outline-variant rounded text-sm font-semibold hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="refresh">refresh</span>
+                            Reset
+                        </button>
+</div>
+</div>
+</div>
+<!-- Bento Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-md">
+<!-- cURL Example Card -->
+<div class="lg:col-span-5 bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col">
+<div class="p-4 border-b border-outline-variant bg-surface-container-lowest flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="terminal">terminal</span>
+<span class="font-h3 text-h3">cURL Example</span>
+</div>
+<span class="text-[10px] bg-primary/10 text-primary px-2 py-0.5 rounded font-bold">POST</span>
+</div>
+<div class="p-4 bg-on-surface text-surface font-code text-code code-block overflow-x-auto flex-1 h-[400px]">
+<pre class="leading-relaxed"><span class="text-secondary-fixed-dim"># Standard inference request</span>
+curl -X POST https://api.context-hub.ai/v1/openclaw/query \
+  -H <span class="text-primary-fixed-dim">"Authorization: Bearer $TCH_API_KEY"</span> \
+  -H <span class="text-primary-fixed-dim">"Content-Type: application/json"</span> \
+  -d '{
+    <span class="text-tertiary-fixed-dim">"prompt"</span>: "Summarize the latest 
+             sprint updates for 
+             the Phoenix project",
+    <span class="text-tertiary-fixed-dim">"context_depth"</span>: "detailed",
+    <span class="text-tertiary-fixed-dim">"stream"</span>: false
+  }'</pre>
+</div>
+</div>
+<!-- Recent Logs Table Card -->
+<div class="lg:col-span-7 bg-white border border-outline-variant rounded-xl shadow-sm flex flex-col">
+<div class="p-4 border-b border-outline-variant bg-surface-container-lowest flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="history">history</span>
+<span class="font-h3 text-h3">最近调用日志</span>
+</div>
+<button class="text-sm font-semibold text-primary hover:underline">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-4 py-3 font-label-caps text-label-caps text-outline">时间</th>
+<th class="px-4 py-3 font-label-caps text-label-caps text-outline">状态</th>
+<th class="px-4 py-3 font-label-caps text-label-caps text-outline">耗时</th>
+<th class="px-4 py-3 font-label-caps text-label-caps text-outline">来源 IP</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-on-surface">
+<tr class="border-b border-outline-variant/50 hover:bg-surface-container transition-colors">
+<td class="px-4 py-3">2023-11-24 14:32:01</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-green-100 text-green-700 font-bold text-[11px]">200 OK</span>
+</td>
+<td class="px-4 py-3">1.2s</td>
+<td class="px-4 py-3">192.168.1.105</td>
+</tr>
+<tr class="border-b border-outline-variant/50 hover:bg-surface-container transition-colors">
+<td class="px-4 py-3">2023-11-24 14:30:45</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-green-100 text-green-700 font-bold text-[11px]">200 OK</span>
+</td>
+<td class="px-4 py-3">840ms</td>
+<td class="px-4 py-3">192.168.1.105</td>
+</tr>
+<tr class="border-b border-outline-variant/50 hover:bg-surface-container transition-colors">
+<td class="px-4 py-3 text-error">2023-11-24 14:28:12</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-error-container text-error font-bold text-[11px]">500 ERROR</span>
+</td>
+<td class="px-4 py-3">4.5s</td>
+<td class="px-4 py-3">10.0.4.12</td>
+</tr>
+<tr class="border-b border-outline-variant/50 hover:bg-surface-container transition-colors">
+<td class="px-4 py-3">2023-11-24 14:15:33</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-green-100 text-green-700 font-bold text-[11px]">200 OK</span>
+</td>
+<td class="px-4 py-3">1.1s</td>
+<td class="px-4 py-3">192.168.1.105</td>
+</tr>
+<tr class="border-b border-outline-variant/50 hover:bg-surface-container transition-colors">
+<td class="px-4 py-3">2023-11-24 14:10:02</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-green-100 text-green-700 font-bold text-[11px]">200 OK</span>
+</td>
+<td class="px-4 py-3">720ms</td>
+<td class="px-4 py-3">192.168.1.105</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors">
+<td class="px-4 py-3">2023-11-24 13:55:40</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-green-100 text-green-700 font-bold text-[11px]">200 OK</span>
+</td>
+<td class="px-4 py-3">1.5s</td>
+<td class="px-4 py-3">172.16.0.44</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-auto p-4 border-t border-outline-variant flex justify-center">
+<img alt="decorative data visualization" class="h-24 w-full object-cover rounded opacity-40 mix-blend-multiply" data-alt="abstract data visualization showing a smooth series of connected nodes and pulses in soft blues and greys" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFOoIww0r49jMWK0hKwhU4UPnWGZwCP3t0_N6BAxJbv6BbvtUVHHHUdDi-zXFEgop_KVNmGvYqPlc5cA0uEU5im64L0Fcm-ff6816Q07o2kSiEnRZGv5TKxtFA1l5CdeVCjgP6WGxm1ATqhg1xJn8SF34mcGLXXv_NVGDces7V_sbwzA1hSD4HN2KX1AuHiS6H1pHcASjaNkqtoTehXwZ01w0rt5ML8NoDsgh9AwmT55tK6cxdpf1oJYSOuUFuCRSMc8bg9iQmhtY"/>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
