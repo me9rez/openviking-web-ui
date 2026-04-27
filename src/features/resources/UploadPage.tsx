@@ -182,6 +182,7 @@ export function UploadPage() {
           <Upload.Dragger
             multiple
             beforeUpload={() => false}
+            showUploadList={false}
             fileList={fileList}
             onChange={(info) => setFileList(info.fileList)}
             className="upload-dropzone"
@@ -216,7 +217,9 @@ export function UploadPage() {
 
               return (
                 <Flex key={file.uid} justify="space-between" className="upload-status-row">
-                  <Typography.Text>{file.name}</Typography.Text>
+                  <Typography.Text className="upload-status-name" title={file.name} ellipsis>
+                    {file.name}
+                  </Typography.Text>
                   <Typography.Text
                     type={status === 'error' ? 'danger' : status === 'success' ? 'success' : 'secondary'}
                   >
@@ -254,6 +257,7 @@ export function UploadPage() {
               placeholder="viking://resources/path/"
             />
             <Button
+              block
               icon={<RefreshCw size={14} />}
               className="mt-3"
               loading={directoryRequest.loading}
