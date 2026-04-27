@@ -11,6 +11,33 @@ const optionalPositiveIntTimeoutSchema = z.preprocess(
   z.number().int().positive().max(3600).optional(),
 )
 
+const fileNameFromUri = (uri: string) => {
+  const normalized = uri.replace(/\/+$/, '')
+  const lastSlash = normalized.lastIndexOf('/')
+  if (lastSlash < 0 || lastSlash >= normalized.length - 1) {
+    return normalized || 'resource'
+  }
+  return normalized.slice(lastSlash + 1)
+}
+
+const fileNameFromDisposition = (contentDisposition?: string) => {
+  if (!contentDisposition) {
+    return ''
+  }
+
+  const encodedMatch = /filename\*=UTF-8''([^;]+)/i.exec(contentDisposition)
+  if (encodedMatch?.[1]) {
+    try {
+      return decodeURIComponent(encodedMatch[1]).trim()
+    } catch {
+      return encodedMatch[1].trim()
+    }
+  }
+
+  const plainMatch = /filename="?([^"]+)"?/i.exec(contentDisposition)
+  return plainMatch?.[1]?.trim() ?? ''
+}
+
 export const resourcesRouter = router({
   ls: procedure
     .input(
@@ -53,6 +80,27 @@ export const resourcesRouter = router({
     .query(async ({ ctx, input }) => {
       try {
         return await ctx.openviking.readContent(input.level, input.uri)
+      } catch (error) {
+        toTrpcError(error)
+      }
+    }),
+
+  download: procedure
+    .input(
+      z.object({
+        uri: vikingUriSchema,
+      }),
+    )
+    .query(async ({ ctx, input }) => {
+      try {
+        const result = await ctx.openviking.downloadContent(input.uri)
+        const inferredName = fileNameFromDisposition(result.contentDisposition) || fileNameFromUri(input.uri)
+
+        return {
+          dataBase64: result.dataBase64,
+          contentType: result.contentType,
+          fileName: inferredName,
+        }
       } catch (error) {
         toTrpcError(error)
       }

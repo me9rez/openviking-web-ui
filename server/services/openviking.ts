@@ -416,6 +416,33 @@ export class OpenVikingGateway {
     })
   }
 
+  async downloadContent(uri: string) {
+    this.ensureConfigured()
+    try {
+      const response = await axios.request<ArrayBuffer>(
+        this.requestConfig({
+          url: '/api/v1/content/download',
+          method: 'GET',
+          params: { uri },
+          responseType: 'arraybuffer',
+        }),
+      )
+
+      const contentTypeHeader = response.headers?.['content-type']
+      const contentDispositionHeader = response.headers?.['content-disposition']
+
+      return {
+        dataBase64: Buffer.from(response.data).toString('base64'),
+        contentType: Array.isArray(contentTypeHeader) ? contentTypeHeader[0] : contentTypeHeader,
+        contentDisposition: Array.isArray(contentDispositionHeader)
+          ? contentDispositionHeader[0]
+          : contentDispositionHeader,
+      }
+    } catch (error) {
+      throw this.toGatewayError(error)
+    }
+  }
+
   moveResource(fromUri: string, toUri: string) {
     this.ensureConfigured()
     return this.requestEnvelope<{ from: string; to: string }>({

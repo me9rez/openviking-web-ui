@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Button, Card, Flex, Input, Modal, Space, Table, Tag, Tree, Typography, message } from 'antd'
 import type { DataNode } from 'antd/es/tree'
 import { Navigate, useNavigate } from '@tanstack/react-router'
@@ -12,6 +12,7 @@ interface ResourceItem {
   uri: string
   isDir: boolean
   size?: number
+  modTime?: string
 }
 
 interface ResourceTreeNode extends DataNode {
@@ -24,6 +25,29 @@ interface ResourceTreeNode extends DataNode {
 }
 
 const RESOURCE_ROOT = 'viking://resources/'
+const TEXT_EXTENSIONS = new Set([
+  'md',
+  'txt',
+  'json',
+  'yaml',
+  'yml',
+  'toml',
+  'py',
+  'js',
+  'ts',
+  'tsx',
+  'jsx',
+  'java',
+  'go',
+  'html',
+  'htm',
+  'css',
+  'xml',
+  'csv',
+  'log',
+])
+
+type PreviewKind = 'text' | 'image' | 'audio' | 'video' | 'pdf' | 'unsupported'
 
 const normalizeUri = (uri: string) => (uri === RESOURCE_ROOT ? RESOURCE_ROOT : uri.replace(/\/+$/, ''))
 
@@ -92,6 +116,57 @@ const inferFileType = (uri: string) => {
   return name.slice(idx + 1).toUpperCase()
 }
 
+const inferExtension = (uri: string) => {
+  const name = uri.split('/').pop() ?? ''
+  const idx = name.lastIndexOf('.')
+  if (idx === -1 || idx >= name.length - 1) {
+    return ''
+  }
+  return name.slice(idx + 1).toLowerCase()
+}
+
+const isTextResource = (uri: string) => TEXT_EXTENSIONS.has(inferExtension(uri))
+
+const formatModTime = (value?: string) => {
+  if (!value) {
+    return '--'
+  }
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) {
+    return '--'
+  }
+  return date.toLocaleString('zh-CN', { hour12: false })
+}
+
+const toSiblingUri = (fromUri: string, fileName: string) => {
+  const idx = fromUri.lastIndexOf('/')
+  if (idx === -1) {
+    return fileName
+  }
+  const parent = fromUri.slice(0, idx + 1)
+  return `${parent}${fileName}`
+}
+
+const validateFileName = (fileName: string, previousName: string) => {
+  const next = fileName.trim()
+  if (!next) {
+    return '请输入文件名'
+  }
+  if (next === previousName) {
+    return '文件名未变化'
+  }
+  if (/[\\/:*?"<>|]/.test(next)) {
+    return '文件名包含非法字符'
+  }
+  return ''
+}
+
+const base64ToBlob = (dataBase64: string, mimeType: string) => {
+  const binary = atob(dataBase64)
+  const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0))
+  return new Blob([bytes], { type: mimeType || 'application/octet-stream' })
+}
+
 const toChildDirectoryUri = (parentUri: string, folderName: string) => {
   const normalizedParent = normalizeUri(parentUri)
   const normalizedFolderName = folderName.trim().replace(/^\/+|\/+$/g, '')
@@ -126,6 +201,14 @@ export function KnowledgeBasePage() {
   const [selectedTreeKeys, setSelectedTreeKeys] = useState<string[]>([])
   const [uriInput, setUriInput] = useState(RESOURCE_ROOT)
   const [mkdirLoading, setMkdirLoading] = useState(false)
+  const [previewOpen, setPreviewOpen] = useState(false)
+  const [previewLoading, setPreviewLoading] = useState(false)
+  const [previewTitle, setPreviewTitle] = useState('')
+  const [previewText, setPreviewText] = useState('')
+  const [previewKind, setPreviewKind] = useState<PreviewKind>('unsupported')
+  const [previewMimeType, setPreviewMimeType] = useState('')
+  const [previewFileName, setPreviewFileName] = useState('')
+  const objectUrlRef = useRef<string | null>(null)
   const canRequestResources = canAccessResources
 
   const listResources = async (uri: string) => {
@@ -161,6 +244,19 @@ export function KnowledgeBasePage() {
     setUriInput(currentUri)
   }, [currentUri])
 
+  const clearPreviewObjectUrl = () => {
+    if (objectUrlRef.current) {
+      URL.revokeObjectURL(objectUrlRef.current)
+      objectUrlRef.current = null
+    }
+  }
+
+  useEffect(() => {
+    return () => {
+      clearPreviewObjectUrl()
+    }
+  }, [])
+
   useEffect(() => {
     if (!isRootSession) {
       return
@@ -178,6 +274,163 @@ export function KnowledgeBasePage() {
   }
 
   const files = (resourcesRequest.data ?? []).filter((item) => !item.isDir)
+
+  const refreshCurrentDirectory = async () => {
+    setLoadedKeys((previous) => previous.filter((key) => normalizeUri(key) !== normalizeUri(currentUri)))
+    await resourcesRequest.refreshAsync()
+  }
+
+  const closePreview = () => {
+    setPreviewOpen(false)
+    setPreviewLoading(false)
+    setPreviewTitle('')
+    setPreviewText('')
+    setPreviewKind('unsupported')
+    setPreviewMimeType('')
+    setPreviewFileName('')
+    clearPreviewObjectUrl()
+  }
+
+  const handleDownloadPreview = () => {
+    if (!objectUrlRef.current) {
+      return
+    }
+    const anchor = document.createElement('a')
+    anchor.href = objectUrlRef.current
+    anchor.download = previewFileName || previewTitle || 'resource'
+    anchor.click()
+  }
+
+  const previewResource = async (row: ResourceItem) => {
+    if (!canRequestResources) {
+      message.error(isRootSession ? '请先在顶部选择目标 account/user' : '当前无权限访问资源')
+      return
+    }
+
+    const fileName = resolveName(row)
+    setPreviewOpen(true)
+    setPreviewLoading(true)
+    setPreviewTitle(fileName)
+    setPreviewText('')
+    setPreviewKind('unsupported')
+    setPreviewMimeType('')
+    setPreviewFileName(fileName)
+    clearPreviewObjectUrl()
+
+    try {
+      if (isTextResource(row.uri)) {
+        const content = await trpc.resources.read.query({ uri: row.uri, level: 'read' })
+        setPreviewKind('text')
+        setPreviewText(typeof content === 'string' ? content : '')
+        return
+      }
+
+      const payload = await trpc.resources.download.query({ uri: row.uri })
+      if (!payload) {
+        throw new Error('下载响应为空')
+      }
+
+      const mime = (typeof payload.contentType === 'string' ? payload.contentType : 'application/octet-stream')
+        .toLowerCase()
+      const dataBase64 = typeof payload.dataBase64 === 'string' ? payload.dataBase64 : ''
+      if (!dataBase64) {
+        throw new Error('下载内容为空')
+      }
+
+      const blob = base64ToBlob(dataBase64, mime)
+      const objectUrl = URL.createObjectURL(blob)
+      objectUrlRef.current = objectUrl
+      setPreviewFileName(typeof payload.fileName === 'string' && payload.fileName ? payload.fileName : fileName)
+      setPreviewMimeType(mime)
+
+      if (mime.startsWith('image/')) {
+        setPreviewKind('image')
+      } else if (mime.startsWith('audio/')) {
+        setPreviewKind('audio')
+      } else if (mime.startsWith('video/')) {
+        setPreviewKind('video')
+      } else if (mime === 'application/pdf') {
+        setPreviewKind('pdf')
+      } else {
+        setPreviewKind('unsupported')
+      }
+    } catch (error) {
+      closePreview()
+      message.error(getErrorText(error, '预览资源失败'))
+    } finally {
+      setPreviewLoading(false)
+    }
+  }
+
+  const renameResource = (row: ResourceItem) => {
+    if (!canRequestResources) {
+      message.error(isRootSession ? '请先在顶部选择目标 account/user' : '当前无权限访问资源')
+      return
+    }
+
+    const previousName = resolveName(row)
+    let nextName = previousName
+
+    Modal.confirm({
+      title: '重命名文件',
+      content: (
+        <Input
+          autoFocus
+          defaultValue={previousName}
+          placeholder="请输入新文件名"
+          onChange={(event) => {
+            nextName = event.target.value
+          }}
+        />
+      ),
+      okText: '重命名',
+      cancelText: '取消',
+      onOk: async () => {
+        const errorText = validateFileName(nextName, previousName)
+        if (errorText) {
+          message.error(errorText)
+          throw new Error(errorText)
+        }
+
+        try {
+          await trpc.resources.mv.mutate({
+            fromUri: row.uri,
+            toUri: toSiblingUri(row.uri, nextName.trim()),
+          })
+          message.success('重命名成功')
+          await refreshCurrentDirectory()
+        } catch (error) {
+          message.error(getErrorText(error, '重命名失败'))
+          throw error
+        }
+      },
+    })
+  }
+
+  const removeResource = (row: ResourceItem) => {
+    if (!canRequestResources) {
+      message.error(isRootSession ? '请先在顶部选择目标 account/user' : '当前无权限访问资源')
+      return
+    }
+
+    Modal.confirm({
+      title: '删除文件',
+      content: `确认删除 ${resolveName(row)} 吗？该操作不可撤销。`,
+      okText: '删除',
+      okType: 'danger',
+      cancelText: '取消',
+      onOk: async () => {
+        try {
+          await trpc.resources.rm.mutate({ uri: row.uri, recursive: false })
+          message.success('删除成功')
+          await refreshCurrentDirectory()
+        } catch (error) {
+          message.error(getErrorText(error, '删除失败'))
+          throw error
+        }
+      },
+    })
+  }
 
   return (
     <main className="kb-page h-full w-full overflow-y-auto px-5 py-5">
@@ -203,10 +456,7 @@ export function KnowledgeBasePage() {
                 return
               }
 
-              setLoadedKeys((previous) =>
-                previous.filter((key) => normalizeUri(key) !== normalizeUri(currentUri)),
-              )
-              await resourcesRequest.refreshAsync()
+              await refreshCurrentDirectory()
             }}
           >
             刷新列表
@@ -249,10 +499,7 @@ export function KnowledgeBasePage() {
                     await trpc.resources.mkdir.mutate({ uri: targetUri })
                     message.success('文件夹创建成功')
                     setExpandedKeys((previous) => dedupeKeys([...previous, currentUri]))
-                    setLoadedKeys((previous) =>
-                      previous.filter((key) => normalizeUri(key) !== normalizeUri(currentUri)),
-                    )
-                    await resourcesRequest.refreshAsync()
+                    await refreshCurrentDirectory()
                   } catch (error) {
                     message.error(getErrorText(error, '创建目录失败'))
                     throw error
@@ -379,23 +626,76 @@ export function KnowledgeBasePage() {
               {
                 title: '更新时间',
                 key: 'updatedAt',
-                width: 128,
-                render: () => <Typography.Text type="secondary">--</Typography.Text>,
+                width: 180,
+                render: (_, row) => <Typography.Text type="secondary">{formatModTime(row.modTime)}</Typography.Text>,
               },
               {
                 title: '操作',
                 key: 'actions',
-                width: 92,
-                render: () => (
-                  <Button size="small" disabled>
-                    更多
-                  </Button>
+                width: 230,
+                render: (_, row) => (
+                  <Space size={8}>
+                    <Button size="small" onClick={() => void previewResource(row)}>
+                      预览
+                    </Button>
+                    <Button size="small" onClick={() => renameResource(row)}>
+                      重命名
+                    </Button>
+                    <Button danger size="small" onClick={() => removeResource(row)}>
+                      删除
+                    </Button>
+                  </Space>
                 ),
               },
             ]}
           />
         </Card>
       </Flex>
+
+      <Modal
+        open={previewOpen}
+        title={`预览：${previewTitle}`}
+        width={900}
+        destroyOnHidden
+        onCancel={closePreview}
+        footer={
+          <Space>
+            {objectUrlRef.current ? <Button onClick={handleDownloadPreview}>下载文件</Button> : null}
+            <Button type="primary" onClick={closePreview}>
+              关闭
+            </Button>
+          </Space>
+        }
+      >
+        {previewLoading ? <Typography.Text>加载中...</Typography.Text> : null}
+
+        {!previewLoading && previewKind === 'text' ? (
+          <pre className="max-h-[62vh] overflow-auto rounded-md bg-slate-50 p-4 text-sm">{previewText}</pre>
+        ) : null}
+
+        {!previewLoading && previewKind === 'image' && objectUrlRef.current ? (
+          <img alt={previewFileName || previewTitle} src={objectUrlRef.current} className="max-h-[62vh] w-full object-contain" />
+        ) : null}
+
+        {!previewLoading && previewKind === 'audio' && objectUrlRef.current ? (
+          <audio controls src={objectUrlRef.current} className="w-full" />
+        ) : null}
+
+        {!previewLoading && previewKind === 'video' && objectUrlRef.current ? (
+          <video controls src={objectUrlRef.current} className="max-h-[62vh] w-full" />
+        ) : null}
+
+        {!previewLoading && previewKind === 'pdf' && objectUrlRef.current ? (
+          <iframe title={previewTitle} src={objectUrlRef.current} className="h-[62vh] w-full rounded-md border border-slate-200" />
+        ) : null}
+
+        {!previewLoading && previewKind === 'unsupported' ? (
+          <Flex vertical gap={8}>
+            <Typography.Text>当前文件类型暂不支持页内预览</Typography.Text>
+            <Typography.Text type="secondary">MIME: {previewMimeType || '未知'}</Typography.Text>
+          </Flex>
+        ) : null}
+      </Modal>
     </main>
   )
 }
